@@ -1,0 +1,67 @@
+<!--pages/index/index.wxml-->
+<van-nav-bar title="{{title}}" bind:click-left="onClickLeft" left-arrow z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<!-- <view class="header-bg"></view> -->
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <scroll-view class="content-box {{proList.length ? 'bg':''}}" bindscrolltolower="reflashData" scroll-y>
+    <view class="wapper">
+      <view class="search-box">
+        <van-search
+          class="input"
+          value="{{ searchValue }}"
+          placeholder="请输入商家名称"
+          shape="round"
+          auto-focus
+          bind:change="onChange"
+        ></van-search>
+        <view class="search"  bind:tap="doSearch">搜索</view>
+      </view>
+      <view class="noSearch" wx:if="{{searchValue && noData }}">
+        <text>空空如也~</text>
+      </view>
+      <view class="history-box" wx:if="{{ !proList.length}}">
+        <view class="history-header">
+          <view class="history-title">历史搜索</view>
+          <van-icon name="delete" bindtap="delHistory" wx:if="{{ historyArr.length }}" />
+        </view>
+        <view class="historyList" wx:if="{{ historyArr.length }}">
+          <view class="historyItem" wx:for="{{ historyArr }}" wx:key="index" data-item="{{ item }}" bindtap="setSearchValue">{{ item }}</view>
+        </view>
+        <view wx:else class="noSearch">
+          - 暂无搜索记录 -
+        </view>
+      </view>
+      <view class="list-box" wx:if="{{ proList.length && searchValue }}">
+        <view class="list-item" bindtap="goDetail" data-item="{{ item }}"  wx:for="{{ proList }}" wx:key="*this">
+          <view class="top-box">
+            <van-image
+              class="img"
+              width="343rpx"
+              height="240rpx"
+              fit="cover"
+              lazy-load
+              src="{{item.thumb}}"
+            />
+            <image class="icon-box" src="{{ item.type == 1 ? '/icons/meituan.png' : '/icons/elm.png' }}"></image>
+            <view class="number-box">剩余{{ item.stock }}份</view>
+          </view>
+          <view class="bottom-box">
+            <view class="title van-multi-ellipsis--l2">{{ item.name }}</view>
+            <view class="miter">距离:{{ item.juli }}</view>
+            <view class="price-box">
+              <view class="tag">VIP会员</view>
+              <view class="text">最高优惠</view>
+              <view class="price">￥{{item.vip_youhui - 0}}</view>
+            </view>
+            <view class="time">
+              活动结束时间
+            </view>
+            <view class="theTime">{{ item.end_time }}</view>
+          </view>
+        </view>
+        <view class="noMore" wx:if="{{ noMore }}">
+          <text>已经到底啦</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

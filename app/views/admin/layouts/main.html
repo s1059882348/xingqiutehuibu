@@ -1,0 +1,352 @@
+<!-- 上传组件 -->
+{{ javascript_include('js/plugins/SimpleAjaxUploader.min.js') }}
+<!-- autocomplate -->
+{{ stylesheet_link('js/plugins/jquery-autocomplete/css/jquery.bigautocomplete.css') }}
+{{ javascript_include('js/plugins/jquery-autocomplete/js/jquery.bigautocomplete.js') }}
+<!-- slimscroll -->
+{{ javascript_include('js/plugins/slimscroll/jquery.slimscroll.min.js') }}
+{{ javascript_include('js/plugins/slimscroll/jquery.slimscroll.horizontal.min.js') }}
+<!-- jquery.tmpl -->
+{{ javascript_include('js/plugins/jquery.tmpl.js') }}
+<!-- jquery.serializejson -->
+{{ javascript_include('js/plugins/jquery.serializejson.min.js') }}
+<!-- ueditor -->
+{{ javascript_include('js/plugins/ueditor/ueditor.config.js') }}
+{{ javascript_include('js/plugins/ueditor/ueditor.all.min.js') }}
+<!--图片相关插件-->
+{{ stylesheet_link('js/plugins/image/css/jquery.fancybox.css') }}
+{{ javascript_include('js/plugins/image/js/jquery.fancybox.js')}}
+
+{{ javascript_include('bootstrap/js/bootstrap-switch.min.js')}}
+{{ stylesheet_link('css/bootstrap-switch.min.css')}}
+<!-- moment -->
+{{ javascript_include('js/libs/moment/moment.min.js') }}
+{{ javascript_include('js/libs/moment/locales.min.js') }}
+<!-- datetimepicker -->
+{{ javascript_include('js/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js') }}
+{{ stylesheet_link('js/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css') }}
+{{ javascript_include('bootstrap/js/bootstrap-typeahead.js') }}
+<header class="main-header">
+    <!-- Logo -->
+    <a href="index" class="logo">
+        <!-- mini logo for sidebar mini 50x50 pixels -->
+        <span class="logo-mini"><b>新梦</b></span>
+        <!-- logo for regular state and mobile devices -->
+        <span class="logo-lg"><b>{{system_name}}</b></span>
+    </a>
+    <!-- Header Navbar: style can be found in header.less -->
+    <nav class="navbar navbar-static-top">
+        <!-- Sidebar toggle button-->
+        <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+            <span class="sr-only">Toggle navigation</span>
+        </a>
+
+        <div class="navbar-custom-menu">
+            <ul class="nav navbar-nav">
+                <!-- User Account: style can be found in dropdown.less -->
+                <li class="dropdown user user-menu">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <img src="{{userInfo['image']}}" class="user-image" alt="User Image">
+                        <span class="hidden-xs">{{userInfo['realname']}}</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <!-- User image -->
+                        <li class="user-header">
+                            <img src="{{userInfo['image']}}" class="img-circle" alt="User Image">
+
+                            <p>
+                                {{userInfo['realname']}}
+                                <small>Member since {{userInfo['create_time']}}</small>
+                            </p>
+                        </li>
+                        <!-- Menu Body -->
+                        <li class="user-body">
+                            <!-- /.row -->
+                        </li>
+                        <!-- Menu Footer-->
+                        <li class="user-footer">
+                            <div class="pull-left">
+                            </div>
+                            <div class="pull-right">
+                                <a href="{{url('admin/index/logout')}}" class="btn btn-default btn-flat">退出</a>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                <!-- Control Sidebar Toggle Button -->
+                <li>
+                    <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- Left side column. contains the logo and sidebar -->
+<aside class="main-sidebar">
+    <!-- sidebar: style can be found in sidebar.less -->
+    <section class="sidebar">
+        <!-- Sidebar user panel -->
+        <div class="user-panel">
+            <div class="pull-left image">
+                <img src="{{userInfo['image']}}" class="img-circle" alt="User Image">
+            </div>
+            <div class="pull-left info">
+                <p>{{userInfo['nickname']}}</p>
+                <a href="#"><i class="fa fa-circle text-success"></i>{{userInfo['realname']}}</a>
+            </div>
+        </div>
+        <!-- /.search form -->
+        <!-- sidebar menu: : style can be found in sidebar.less -->
+        <ul class="sidebar-menu">
+            <!--<li class="header">快速打卡出入系统</li>-->
+            {{elements.getLeftMenu()}}
+        </ul>
+    </section>
+    <!-- /.sidebar -->
+</aside>
+
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <!--<section class="content-header">-->
+    <!--<h1>-->
+    <!--Data Tables-->
+    <!--<small>advanced tables</small>-->
+    <!--</h1>-->
+    <!--<ol class="breadcrumb">-->
+    <!--<li><a href="#"><i class="{{breadCrumb[0]['icon']}}"></i> {{breadCrumb[0]['name']}}</a></li>-->
+    <!--<li class="active">{{breadCrumb[1]}}</li>-->
+    <!--</ol>-->
+    <!--</section>-->
+
+    <!-- Main content -->
+    <section class="content">
+        {{ content() }}
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+<footer class="main-footer">
+    <div class="pull-right hidden-xs">
+        <!--<b>Version</b> 1.0.0-->
+    </div>
+    <strong>Copyright &copy; 2020 </strong> All rights
+    reserved.
+</footer>
+<!-- Control Sidebar -->
+<aside class="control-sidebar control-sidebar-dark">
+    <!-- Create the tabs -->
+    <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
+        <li><a href="#control-sidebar-theme-demo-options-tab" data-toggle="tab"><i class="fa fa-wrench"></i></a></li>
+    </ul>
+    <!-- Tab panes -->
+    <div class="tab-content">
+        <!-- Home tab content -->
+        <div class="tab-pane" id="control-sidebar-home-tab">
+            <!-- /.control-sidebar-menu -->
+
+            <!-- /.control-sidebar-menu -->
+
+        </div>
+    </div>
+</aside>
+<!-- /.control-sidebar -->
+<!-- Add the sidebar's background. This div must be placed
+     immediately after the control sidebar -->
+<div class="control-sidebar-bg"></div>
+
+<!-- dataTables -->
+{{ javascript_include('AdminLTE-2.3.7/plugins/datatables/jquery.dataTables.min.js') }}
+{{ javascript_include('AdminLTE-2.3.7/plugins/datatables/dataTables.bootstrap.min.js') }}
+{{ stylesheet_link('AdminLTE-2.3.7/plugins/datatables/dataTables.bootstrap.css') }}
+<script>
+    //    $(function () {
+    //        $("#myTable").DataTable();
+    //    });
+    var Content = function () {
+//        var tableAction = function () {
+//            //删除
+//            $(document).on('click', ".content-del", function (event) {
+//                var id = $(this).data('id');
+//                bootbox.confirm('如果该内容被关联到其他的专题/频道，删除也将影响到这些专题/频道，继续吗？', function (rst) {
+//                    if (rst) {
+//                        $.post("{{url('admin/content/ajaxDel')}}", { ids: id }, function (res) {
+//                            $.noty.closeAll();
+//                            if (res.error_code != 0) {
+//                                noty({
+//                                    text: res.error_msg,
+//                                    type: 'error'
+//                                });
+//                            } else {
+//                                window.location.reload();
+//                            }
+//                        });
+//                    }
+//                });
+//                return false;
+//            });
+//
+//            //发布频道或专题的关联
+//            $(document).on('click', ".content-pub", function (event) {
+//                var id = $(this).data('id');
+//                var type = $(this).data('type');
+//                bootbox.confirm('确认发布吗？', function (rst) {
+//                    if (rst) {
+//                        $.post("{{url('admin/content/ajaxPub')}}", { id: id, type: type, do: 1 }, function (res) {
+//                            $.noty.closeAll();
+//                            if (res.error_code != 0) {
+//                                noty({
+//                                    text: res.error_msg,
+//                                    type: 'error'
+//                                });
+//                            } else {
+//                                window.location.reload();
+//                            }
+//                        });
+//                    }
+//                });
+//                return false;
+//            });
+//            //取消发布频道或专题的关联
+//            $(document).on('click', ".content-unPub", function (event) {
+//                var id = $(this).data('id');
+//                var type = $(this).data('type');
+//                bootbox.confirm('确认取消发布吗？', function (rst) {
+//                    if (rst) {
+//                        $.post("{{url('admin/content/ajaxPub')}}", { id: id, type: type, do: 0 }, function (res) {
+//                            $.noty.closeAll();
+//                            if (res.error_code != 0) {
+//                                noty({
+//                                    text: res.error_msg,
+//                                    type: 'error'
+//                                });
+//                            } else {
+//                                window.location.reload();
+//                            }
+//                        });
+//                    }
+//                });
+//                return false;
+//            });
+//
+//            //置顶
+//            $(document).on('click', ".content-top", function (event) {
+//                var ccid = $(this).data('id');
+//                $.post("{{url('admin/content/ajaxTop')}}", { ccid: ccid, do: 1 }, function (res) {
+//                    $.noty.closeAll();
+//                    if (res.error_code != 0) {
+//                        noty({
+//                            text: res.error_msg,
+//                            type: 'error'
+//                        });
+//                    } else {
+//                        window.location.reload();
+//                    }
+//                });
+//                return false;
+//            });
+//            //取消置顶
+//            $(document).on('click', ".content-unTop", function (event) {
+//                var ccid = $(this).data('id');
+//                $.post("{{url('admin/content/ajaxTop')}}", { ccid: ccid, do: 0 }, function (res) {
+//                    $.noty.closeAll();
+//                    if (res.error_code != 0) {
+//                        noty({
+//                            text: res.error_msg,
+//                            type: 'error'
+//                        });
+//                    } else {
+//                        window.location.reload();
+//                    }
+//                });
+//                return false;
+//            });
+//
+//            //将内容绑定到专题或频道。可接收回调函数
+//            $(document).on('click', '.content-bind', function (event) {
+//                var sid = $(this).data('sid');
+//                var cid = $(this).data('cid');
+//                var type = $(this).data('type');
+//                var pid = $("#mySlect").val();
+//                var callback = $(this).data('cb');
+//                $.post("{{url('admin/content/ajaxBind')}}", { sid: sid, cid: cid, type: type, pid: pid }, function (res) {
+//                    $.noty.closeAll();
+//                    if (res.error_code != 0) {
+//                        noty({
+//                            text: res.error_msg,
+//                            type: 'error'
+//                        });
+//                    } else {
+//                        callback ? eval(callback) : window.location.reload();
+//                    }
+//                });
+//                return false;
+//            });
+//
+//            //将内容从专题或频道解绑。可接收回调函数
+//            $(document).on('click', '.content-unBind', function (event) {
+//                var id = $(this).data('id');
+//                var type = $(this).data('type');
+//
+//                var callback = $(this).data('cb');
+//                bootbox.confirm('确认解除关联吗？', function (rst) {
+//                    if (rst) {
+//                        $.post("{{url('admin/content/ajaxUnbind')}}", { id: id, type: type }, function (res) {
+//                            $.noty.closeAll();
+//                            if (res.error_code != 0) {
+//                                noty({
+//                                    text: res.error_msg,
+//                                    type: 'error'
+//                                });
+//                            } else {
+//                                callback ? eval(callback) : window.location.reload();
+//                            }
+//                        });
+//                    }
+//                });
+//                return false;
+//            });
+//        };
+
+        var queryFormAction = function () {
+            $(".queryForm").find("select[submit!='0'], :text").change(function (event) {
+                $(this).parents(".queryForm:first").submit();
+            });
+        };
+
+        return {
+            init: function () {
+//                tableAction();
+                queryFormAction();
+            }
+        }
+    }();
+
+    //初始化JS
+    $(document).ready(function () {
+        App.init();
+        Content.init();
+    });
+
+    //日期选择器
+    $('.datetime').datetimepicker({
+        format: 'YYYY-MM-DD HH:mm:ss',
+        locale: 'zh-cn',
+        showTodayButton: true,
+        sideBySide: true
+    });
+    //日期选择器
+    $('.date').datetimepicker({
+        format: 'YYYY-MM-DD',
+        locale: 'zh-cn',
+        showTodayButton: true,
+        sideBySide: true
+    });
+
+    //初始化bootbox
+    bootbox.setDefaults({
+        locale: 'zh_CN'
+    })
+</script>

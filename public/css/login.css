@@ -1,0 +1,177 @@
+html,body{
+    height: 100%;
+    min-height: 100%;
+  }
+  body{
+    background: url("../images/bg@1.png") no-repeat;
+    background-size: cover;
+  }
+  .yiq-box .wrapper{
+    background-color: rgba(0,0,0,0) !important;
+  }
+  .wrapper, .main-sidebar, .left-side{
+    background: url("../images/bg@1.png") no-repeat;
+    background-size: cover;
+  }
+  .login{
+    background-color: rgba(0,0,0,0) !important;
+  }
+  .title-bg{
+    background: url("../images/titleBg.png") no-repeat;
+    background-size: cover;
+    width: 448px;
+    height: 75px;
+  }
+  *{
+    margin: 0 auto;
+    padding: 0;
+  }
+  .yiq-box .login .box{
+    background-color: rgba(0,0,0,0) !important;
+    border: none;
+    width: 345px;
+    box-shadow: 0 0 0 0 !important;
+  }
+  .yiq-box .login .box .form-title{
+    display: none;
+  }
+  .yiq-box .fa{
+    display: none;
+  }
+  .login .box .input-icon input,.yiq-input input{
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 12px 10px;
+    background-color: rgba(0,0,0,0.15) !important;
+    border: 1px solid rgba(255,255,255,1);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,1);
+    border-left: 1px solid #fff !important;
+    line-height: 20px;
+  }
+  input::-webkit-input-placeholder {
+    color: #fff !important;
+  }
+  input::-webkit-input-placeholder {
+    color: #fff !important;
+  }
+  input::-webkit-input-placeholder {
+    color: #fff !important;
+  }
+  /* 火狐浏览器 */
+  input::-moz-placeholder {
+    color: #fff !important;
+  }
+  input::-moz-placeholder {
+    color: #fff !important;
+  }
+  input::-moz-placeholder {
+    color: #fff !important;
+  }
+  .yiq-box .login .box .content{
+    padding-top: 107px;
+  }
+  .yiq-input #seccode{
+    display: block;
+    cursor: pointer;
+    width: 84px;
+    height: 44px;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    float: right;
+  }
+  .checkbox-lable div {
+    position: absolute;
+    top: 4px;
+    z-index: 1;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #fff;
+    border-radius: 2px;
+  }
+  .checkbox-lable{
+    position: relative;
+    display: block;
+  }
+  .checkbox-lable input:checked+div {
+    background: #FF4F53;
+    border: none;
+  }
+  .checkbox-lable input:checked+div i {
+    background: url("../images/xieyi.png") no-repeat;
+    background-size: 8px 5px;
+    width: 8px;
+    display: inline-block;
+    height: 5px;
+    position: relative;
+    top: -6px;
+    left: 2px;
+  }
+  .sign-Free{
+    margin-top: 15px;
+  }
+  .sign-Free span{
+    font-size:12px;
+    font-weight:400;
+    color:rgba(255,255,255,1);
+    line-height:17px;
+    padding-left: 4px;
+    position: relative;
+    top: -2px;
+  }
+  .btn-login{
+    background:rgba(255,79,83,1);
+    border-radius:22px;
+    width: 100%;
+    padding: 11px 0;
+    font-size: 14px;
+    border: none;
+    font-weight: bold;
+    color: #FFFFFF;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+  }
+  .btn-login:hover{
+     cursor: pointer;
+    color: #fff;
+     background: rgb(235, 73, 76);
+   }
+  .uniform{
+    opacity: 0;
+  }
+  .fl{
+    float: left;
+  }
+  .fr{
+    float: right;
+  }
+  /*清浮动*/
+  .clear::after{
+    display: block;
+    clear: both;
+    content: "";
+  }
+  .yiq-box .uniform{
+    position: static !important;
+    margin-left: 0 !important;
+  }
+  .yiq-box .login .box .checkbox{
+    margin-top: 0 !important;
+  }
+  .foot-login{
+    height:60px;
+    background:rgba(0,0,0,0.8);
+    width: 100%;
+    font-size:12px;
+    font-weight:400;
+    color:rgba(153,153,153,1);
+    line-height:60px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left:0;
+  }

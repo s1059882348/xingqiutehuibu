@@ -1,0 +1,131 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                新增/编辑商家活动
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>活动名称
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" name="title" value="{{data['title']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>归属商家
+                        </label>
+                        <div class="col-md-3">
+                            <select class="form-control" name="shop_id" >
+                                {%for k,v in shopList%}
+                                <option value="{{k}}" {%if data['shop_id']==k%}selected{%endif%}>{{v}}</option>
+                                {%endfor%}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            活动份数
+                        </label>
+
+                        <div class="col-md-3">
+                            <input type="text" class="form-control" name="stock" value="{{data['stock']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            开始时间
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control datetime" name="start_time" value="{{data['start_time']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            结束时间
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control datetime" name="end_time" value="{{data['end_time']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            优惠规则
+                        </label>
+
+                        <div class="col-md-10">
+                            <div>
+                                <input type="radio" name="rule_type" value="1" {%if data['rule_type']==1 or data['rule_type']==''%}checked{%endif%}>
+                                满
+                                <input type="text" class="form-control" style="width:10%;display: inline-block;" name="rule_pass_money" value="{{data['rule_pass_money']}}" placeholder="请输入金额">
+                                返
+                                <input type="text" class="form-control" style="width:10%;display: inline-block;" name="rule_return_money" value="{{data['rule_return_money']}}" placeholder="请输入金额">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                未满金额返
+                                <input type="text" class="form-control" style="width:10%;display: inline-block;" name="rule_unmoney" value="{{data['rule_unmoney']}}" placeholder="请输入数字">%
+                            </div>
+                            <div style="margin-top:20px;">
+                                <input type="radio" name="rule_type" value="2" {%if data['rule_type']==2%}checked{%endif%}>
+                                直接返
+                                <input type="text" class="form-control" style="width:10%;display: inline-block;" name="rule_money" value="{{data['rule_money']}}" placeholder="请输入金额">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+
+                        </label>
+
+                        <div class="col-md-10">
+                            <div style="width:80%;color: grey;">
+                                平台抽成{{terrace_setting['platform_extraction']}}%，平台抽成作为分销计算的基数。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save">保存&关闭</a>
+                                    <a href="#" class="btn btn-default cancle" >取消</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="id" value="{{data['id']}}">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        $.post("{{url('admin/shop/ajaxSaveActPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.history.go(-1);
+            }
+        });
+        return false;
+    });
+
+    //取消
+    $('.cancle').click(function(event){
+        window.location.href = "{{url('admin/shop/activity')}}";
+        return false;
+    })
+</script>

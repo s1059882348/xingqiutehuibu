@@ -1,0 +1,149 @@
+{{content()}}
+{{ stylesheet_link('js/plugins/zTree/css/zTreeStyle/zTreeStyle.css') }}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray">
+                    后台账号
+            </div>
+            <div class="box-body">
+                <div class="form-group">
+                    <div class="col-md-6">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pull-right">
+                            <a class="btn btn-primary" href="{{url('admin/adminuser/editGroup')}}">添加角色</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="form-horizontal row-border ajax-form" action="{{url('admin/adminuser/ajaxSetGroup')}}" name="editGroup" id="mainForm" novalidate="novalidate">
+                    <input type="hidden" name="setGroup" value="setGroup" />
+                    <input type="hidden" name="id" value="<?php echo $id; ?>" />
+                    <input type="hidden" name="resid" value="" />
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>{{rolename}}&nbsp;-&nbsp;角色权限设置
+                        </label>
+                        <div class="col-md-10" style="border:5px solid #4d7496;">
+                            <ul id="treeDemo" class="ztree">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <button class="btn btn-info save" type="button">授权</button>
+                                    <button class="btn btn-default reset" type="reset">取消</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{ javascript_include('js/plugins/zTree/js/jquery.ztree.core-3.5.min.js') }}
+{{ javascript_include('js/plugins/zTree/js/jquery.ztree.excheck-3.5.min.js') }}
+
+<script>
+    //配置
+    var setting = {
+        check: {
+            enable: true,
+            chkboxType:{ "Y" : "ps", "N" : "ps" }
+        },
+        data: {
+            simpleData: {
+                enable: true,
+                idKey: "id",
+                pIdKey: "pid",
+            }
+        },
+        callback: {
+            beforeClick: function (treeId, treeNode) {
+                if (treeNode.isParent) {
+                    zTree.expandNode(treeNode);
+                    return false;
+                } else {
+                    return true;
+                }
+            },
+            onClick:function(event, treeId, treeNode){
+                //栏目ID
+                var catid = treeNode.catid;
+                //保存当前点击的栏目ID
+                setCookie('tree_catid',catid,1);
+            }
+        }
+    };
+    //节点数据
+    var zNodes = {{resource}};
+    $(function(){
+        $.fn.zTree.init($("#treeDemo"), setting, zNodes);
+        // setCheck();
+        // 	$("#py").bind("change", setCheck);
+        // 	$("#sy").bind("change", setCheck);
+        // 	$("#pn").bind("change", setCheck);
+        // 	$("#sn").bind("change", setCheck);
+        $.fn.zTree.init($("#treeDemo"), setting, zNodes);
+        zTree = $.fn.zTree.getZTreeObj("treeDemo");
+        zTree.expandAll(true);
+        // });
+        $('button.save').on('click', function (e) {
+            e.preventDefault();
+            var btn = $(this), form = btn.parents('form.ajax-form');
+            if($('button.save').attr("disabledSubmit")){
+                $('button.save').text('请勿重复提交...').prop('disabled', true).addClass('disabled');
+                return false;
+            }
+            $('button.save').attr("disabledSubmit",true);
+            form.find('input[name="resid"]').val("");
+            var  nodes = zTree.getCheckedNodes(true);
+            var str = "";
+            $.each(nodes,function(i,value){
+                if (str != "") {
+                    str += ",";
+                }
+                str += value.id;
+            });
+            form.find('input[name="resid"]').val(str);
+            var param = form.serialize();
+            $.ajax({
+                url: form.attr('action'),
+                dataType:'json',
+                type:'POST',
+                data:param,
+                success: function(data){
+                    if(data.error_code == 0){
+                        noty({
+                            text: data.error_msg,
+                            type: 'success',
+                            timeout: 500
+                        });
+                        $('button.save').text('授权').removeProp('disabled').removeClass('disabled');
+                        $('button.save').attr("disabledSubmit",'');
+                    } else {
+                            noty({
+                                text: data.error_msg,
+                                type: 'error',
+                                callback: {
+                                    afterClose : function () {
+                                        window.location.reload();
+                                    }
+                                },
+                                timeout : 1000,
+                            });
+                    }
+                },
+                error: function(data){
+                    bootbox.alert(data.responseText);
+                }
+            });
+        });
+    });
+    $('.reset').click(function(){
+        window.history.go(-1);
+    })
+</script>

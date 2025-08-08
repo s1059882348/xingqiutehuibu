@@ -1,0 +1,16 @@
+<van-nav-bar title="特惠部" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="header-bg"></view>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <van-image
+      class="img"
+      width="100%"
+      height="100%"
+      fit="cover"
+      lazy-load
+      src="{{image}}"
+      bindtap="pingjian"
+    />
+
+
+  <van-button round class="foot-btn" open-type="share">分享给好友</van-button>
+</view>

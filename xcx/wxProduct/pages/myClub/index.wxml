@@ -1,0 +1,57 @@
+<!--pages/index/detail/index.wxml-->
+<van-nav-bar left-arrow title="{{header.title}}" bind:click-left="onClickLeft" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="header-bg"></view>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <scroll-view class="content-box" scroll-y bindscrolltolower="reflashData">
+    <view class="wapper">
+      <view class="card-box">
+        <view class="rule" bindtap="pingjian">
+          <image class="rule-icon" src="/icons/rule-icon.png"></image>
+          <text>收益规则</text>
+          <van-icon name="arrow" class="rule-icon-left" />
+        </view>
+        <van-image
+          round
+          width="120rpx"
+          height="120rpx"
+          src="{{ user.userid? user.avatar:'/icons/user-header.png' }}"
+          fit="cover"
+        />
+        <view class="username">{{ user.nickname }}</view>
+        <view class="money-box">
+          <view class="con">
+            <view class="money">¥ {{ yesterday_income }}</view>
+            <view class="txt">昨日收益</view>
+          </view>
+          <view class="con">
+            <view class="money">¥ {{ all_income }}</view>
+            <view class="txt">累计收益</view>
+          </view>
+        </view>
+      </view>
+      <view class="vip">
+        <view class="myget">
+          <text>我的邀请</text>
+          <van-button class="btn" open-type="share">去邀请</van-button>
+        </view>
+        <view class="user-list" >
+          <view class="user-item" wx:for="{{ userList }}" wx:key="index">
+            <view class="user-box">
+              <van-image
+                width="56rpx"
+                height="56rpx"
+                fit="cover"
+                src="{{ item.avatar }}"
+              />
+              <view class="userName">{{ item.nickname }}</view>  
+            </view>
+            <view class="prices">{{ item.money }}</view>
+          </view>
+          <view class="noData">
+            - 暂无记录 -
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

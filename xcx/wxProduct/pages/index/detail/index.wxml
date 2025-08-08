@@ -1,0 +1,158 @@
+<!--pages/index/detail/index.wxml-->
+<van-nav-bar left-arrow title="{{header.title}}" bind:click-left="onClickLeft" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="header-bg {{type == 2 ? 'elm' : ''}}"></view>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <view class="content-box">
+    <view class="wapper">
+      <view class="card-box">
+        <view class="top">
+          <van-image
+            class="pro-img"
+            width="160rpx"
+            height="160rpx"
+            src="{{ detail.thumb }}"
+            lazy-load
+            fit="cover"
+          />
+          <view class="right">
+            <image class="icon-box" src="{{ type == 1 ? '/icons/meituan.png' : '/icons/elm.png' }}"></image>
+            <view class="title">{{ detail.name }}</view>
+            <view class="addM">距离: {{ detail.juli }}</view>
+            <view class="number-box">
+              <view class="number">剩余{{ detail.stock }}份</view>
+              <view class="rule" bindtap="pingjian">
+                <image class="rule-icon" src="/icons/rule-icon.png"></image>
+                <text>评鉴规则</text>
+                <van-icon name="arrow" class="rule-icon-left" />
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="time">活动结束时间：{{ detail.end_time }}</view>
+        <view class="time">{{ detail.address }}</view>
+      </view>
+      <view class="price-box" wx:if="{{ detail.youhui.rule_type == 1 }}">
+        <view class="left" bindtap="showLeftFun">
+          <image class="vip-icon" src="/icons/vip-icon.png"></image>
+          <view class="theMoney">
+            满{{ detail.youhui.rule_pass_money - 0 }}返<text class="money">￥{{ detail.youhui.rule_return_money - 0 }}</text>
+          </view>
+          <van-icon name="arrow-down" class="{{ showLeft ? 'rotate':'' }}" />
+          <van-transition show="{{ showLeft }}" duration="{{ 0 }}" custom-class="block" name="fade-down">
+            <view class="down-box">
+              <view class="van-hairline--top"></view>
+              <view class="rule">评鉴5星+2图+20字<text class="money">￥{{ detail.youhui.rule_return_money }}</text></view>
+              <view class="mgs">*实付未满优惠金额按照实付金额计算</view>
+            </view>
+          </van-transition>
+        </view>
+        <view class="line-box"></view>
+        <view class="right" bindtap="showRightFun">
+          <view class="theMoney">
+            非vip满{{ detail.youhui.rule_pass_money - 0 }}返<text class="money">￥{{ detail.youhui.return_money - 0 }}</text>
+          </view>
+          <van-icon name="arrow-down" class="{{ showRight ? 'rotate':'' }}" />
+          <van-transition show="{{ showRight }}" duration="{{ 0 }}" custom-class="block" name="fade-down">
+            <view class="down-box">
+              <view class="van-hairline--top"></view>
+              <view class="rule">评鉴5星+2图+20字<text class="money">￥{{ detail.youhui.return_money }}</text></view>
+              <view class="mgs">*实付未满优惠金额按照实付金额的{{ detail.youhui.rule_unmoney }}%计算</view>
+            </view>
+          </van-transition>
+        </view>
+      </view>
+      <view class="price-box" wx:if="{{ detail.youhui.rule_type == 2 }}">
+        <view class="left" bindtap="showLeftFun">
+          <image class="vip-icon" src="/icons/vip-icon.png"></image>
+          <view class="theMoney">
+            最高直接返<text class="money">￥{{ detail.youhui.rule_money - 0 }}</text>
+          </view>
+          <van-icon name="arrow-down" class="{{ showLeft ? 'rotate':'' }}" />
+          <van-transition show="{{ showLeft }}" duration="{{ 0 }}" custom-class="block" name="fade-down">
+            <view class="down-box">
+              <view class="van-hairline--top"></view>
+              <view class="rule">评鉴5星+2图+20字<text class="money">￥{{ detail.youhui.rule_money }}</text></view>
+            </view>
+          </van-transition>
+        </view>
+        <view class="line-box"></view>
+        <view class="right" bindtap="showRightFun">
+          <view class="theMoney" >
+            非vip最高直接返<text class="money">￥{{ detail.youhui.fan_money - 0 }}</text>
+          </view>
+          <van-icon name="arrow-down" class="{{ showRight ? 'rotate':'' }}" />
+          <van-transition show="{{ showRight }}" duration="{{ 0 }}" custom-class="block" name="fade-down">
+            <view class="down-box">
+              <view class="van-hairline--top"></view>
+              <view class="rule">评鉴5星+2图+20字<text class="money">￥{{ detail.youhui.fan_money }}</text></view>
+            </view>
+          </van-transition>
+        </view>
+      </view>
+      <view class="swiper-box">
+        <swiper class="swiper" indicator-dots
+          autoplay interval="{{5000}}" indicator-color="#fff" indicator-active-color="#ff8000">
+          <block wx:for="{{detail.images}}" wx:key="*this">
+            <swiper-item classswiper>
+              <view class="swiper-item">
+                 <van-image
+                    class="img"
+                    width="100%"
+                    height="100%"
+                    src="{{ item }}"
+                    lazy-load
+                    fit="cover"
+                  />
+              </view>
+            </swiper-item>
+          </block>
+        </swiper>
+      </view>
+      <view class="liu-box card">
+        <view class="title">优惠流程</view>
+        <view class="liu {{type == 2 ? 'elm-item' : ''}}">
+          <view class="liu-item">立即抢单</view>
+          <view class="liu-item" style="margin-left: 48rpx;">外卖平台下单</view>
+          <view class="liu-item">订单截图上传</view>
+          <view class="line"></view>
+        </view>
+        <van-transition show="{{ showMore }}" custom-class="block">
+          <rich-text nodes="{{detail.content}}"></rich-text>
+        </van-transition>
+        <view class="show-more" wx:if="{{ !showMore && detail.content }}" bindtap="showMoreFun">
+          <view style="margin-left: 48rpx;">查看详情</view><van-icon name="arrow-down" class="icon-down" />   
+        </view>
+        <view class="show-more" wx:if="{{ showMore && detail.content }}" bindtap="hideMoreFun">
+          <view style="margin-left: 48rpx;">收起</view><van-icon name="arrow-up" class="icon-down" />   
+        </view>
+      </view>
+      <view class="msg card" wx:if="{{ true }}">
+        <view class="title">特别说明</view>
+        <rich-text class="special_content" nodes="{{detail.special_content}}"></rich-text>
+        <!-- <view class="texts">1. 老名统线例般火构级斗力往维者关照领会包共音长属小参眼快段起向众几写义先但多术识包教张转收为过求高好路把没才值党有完当动队求。</view> 
+       <view class="texts"> 2. 听价格求片经本看广就严只断基确边部率包单重使眼认局育青而个标正了程各打厂整五。</view>         
+       <view class="texts">3. 周中济书办起最段支华办此想就百群的把离史酸斯新元技后业整说都各实原出通志况当任维见设世想格也观务风积团打开技两青易儿矿火意集基。</view> -->
+      </view>
+    </view>
+    <view class="footer {{type == 2 ? 'elmbtn' : ''}}" wx:if="{{ detail.order_status == 0 ||  detail.order_status == 5||  detail.order_status == 6||  detail.order_status == 7 }}">
+      <button class="share" open-type="share">
+        <image class="img" src="/icons/share.png"></image>
+        <view class="txt">分享</view>
+      </button>
+      <van-button round class="foot-btn" bindtap="getOrder">立即抢单</van-button>
+    </view>
+    <view class="footer" wx:elif="{{ detail.order_status == 4 }}">
+      <van-button  round class="foot-btn disabled" disabled>复审中</van-button>
+    </view>
+    <view class="footer {{type == 2 ? 'elmbtn' : ''}}" wx:else>
+      <button class="share" open-type="share">
+        <image class="img" src="/icons/share.png"></image>
+        <view class="txt">分享</view>
+      </button>
+      <van-button wx:if="{{detail.order_status == 1}}" round class="two-btn first" bindtap="goToUpload">上传凭证</van-button>
+      <van-button wx:elif="{{detail.order_status == 2}}" round class="two-btn disabled" disabled>初审中</van-button>
+      <van-button wx:elif="{{detail.order_status == 3}}" round class="two-btn first" bindtap="goToUpload2">上传评价凭证</van-button>
+      <van-button round class="two-btn" bindtap="giveUpOrder">放弃抢单</van-button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,67 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                编辑
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            美团用户名
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="meituan_name" value="{{data['meituan_name']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            饿了么用户名
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="elem_name" value="{{data['elem_name']}}">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save">保存&关闭</a>
+                                    <a href="#" class="btn btn-default cancle">取消</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="userid" value="{{data['userid']}}">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        $.post("{{url('admin/member/ajaxSavePost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.history.go(-1);
+            }
+        });
+        return false;
+    });
+
+    //取消
+    $('.cancle').click(function(event){
+        window.location.href = "{{url('admin/member/index')}}";
+        return false;
+    })
+</script>

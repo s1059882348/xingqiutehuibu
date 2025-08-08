@@ -1,0 +1,102 @@
+{{content()}}
+<div class="row">
+  <div class="content">
+    <div class="box-default box">
+      <div class="box-header bg-gray">
+          后台账号
+      </div>
+      <div class="box-body">
+          <div class="row">
+            <div class="col-md-6">
+              <form class="form-inline queryForm">
+                <!-- 关键词搜索 -->
+                <label>
+                <div class="input-group">
+                  <span class="input-group-addon">
+                    <i class="fa fa-search"></i>
+                  </span>
+                  <input type="text" class="form-control input-width-xlarge" name="keyword" value="{{params['keyword']}}" placeholder="ID、用户名、真实姓名或昵称">
+                </div>
+                </label>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <div class="pull-right">
+                <a class="btn btn-primary" href="{{url('admin/adminuser/edit')}}">新增用户</a>
+              </div>
+            </div>
+          </div>
+          <table class="table table-striped table-bordered table-hover">
+            <thead>
+              <tr role="row">
+                <th>ID</th>
+                <th>头像</th>
+                <th>帐号</th>
+                <th>真实姓名</th>
+                <th>角色</th>
+                <th>创建时间</th>
+                <th colspan="2">操作</th>
+              </tr>
+            </thead>
+            <tbody role="alert" aria-live="polite" aria-relevant="all">
+              {%for k,v in data%}
+              <tr class="odd">
+                <td>
+                  {{v['id']}}
+                </td>
+                <td>
+                  <img src="{{v['image']}}" style="max-width: 35px;">
+                </td>
+                <td>
+                  {{v['name']}}
+                </td>
+                <td>
+                  {{v['realname']}}
+                </td>
+                <td>
+                    {{v['role_name']}}
+                </td>
+                <td>
+                    {{v['create_time']}}
+                </td>
+                <td style="width: 70px;">
+                  <a href="{{url('admin/adminuser/edit?id=')}}{{v['id']}}">编辑</a>
+                </td>
+                <td style="width: 70px;">
+                  <a href="#" class="text-danger del" data-id="{{v['id']}}">删除</a>
+                </td>
+              </tr>
+              {%endfor%}
+            </tbody>
+          </table>
+          <div class="row">
+              <div class="col-md-12">
+                  {{page}}
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+//删除
+$(".del").click(function(event) {
+  var id = $(this).data('id');
+  bootbox.confirm('确定删除这个后台账号吗？', function(rst){
+      if(rst){
+          $.post("{{url('admin/adminuser/ajaxDel')}}", {id: id}, function(res) {
+              $.noty.closeAll();
+              if(res.error_code != 0){
+                  noty({
+                      text: res.error_msg,
+                      type: 'error'
+                  });
+              }else{
+                  window.location.reload();
+              }
+          });
+      }
+  });
+  return false;
+});
+</script>

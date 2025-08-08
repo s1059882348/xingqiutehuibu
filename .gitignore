@@ -1,0 +1,7 @@
+cache/
+public/uploadfiles
+.htaccess
+config/config.php
+.idea/
+config/nginx.conf
+config/linux

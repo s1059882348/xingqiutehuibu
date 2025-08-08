@@ -1,0 +1,187 @@
+{{content()}}
+{{ javascript_include('js/plugins/layer/layer.js') }}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <table class="table table-hover">
+                <tr>
+                    <td>
+                        <div class="box-header bg-gray">
+                            <label class="control-label">
+                                订单详情
+                            </label>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-2">
+                            订单编码：
+                        </div>
+                        <div class="col-md-10">
+                            {{data['order_sn']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-2">
+                            订单状态：
+                        </div>
+                        <div class="col-md-10">
+                            {{data['status_name']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-2">
+                            用户账号：
+                        </div>
+                        <div class="col-md-10">
+                            {{data['nickname']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-2">
+                            商家：
+                        </div>
+                        <div class="col-md-10">
+                            {{data['name']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-3">
+                            用户名：{{data['third_name']}}
+                        </div>
+                        <div class="col-md-5">
+                            订单号：{{data['third_order_sn']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-3">
+                            订单金额：{{data['third_amount']}}
+                        </div>
+                        <div class="col-md-3">
+                            优惠金额：{{data['amount']}}
+                        </div>
+                        <div class="col-md-4">
+                            付费会员优惠金额：{{v['vip_amount']}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="col-md-5">
+                            订单凭证：
+                            {%for k,v in data['third_order_image']%}
+                            <img src="{{v}}" style="max-height: 300px;">
+                            {%endfor%}
+                        </div>
+                        <div class="col-md-5">
+                            评价凭证：
+                            <img src="{{data['third_comment_image']}}" style="max-height: 300px;">
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="col-md-offset-4 col-md-8">
+                            {% if data['status'] == 2  or data['status'] == 4%}
+                            <a href="javascript:void(0)" class="btn btn-primary check">审核</a>
+                            {%endif%}
+                            <a href="javascript:history.go(-1)" class="btn btn-default return">返回</a>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">订单{%if data['status'] == 2%}初审{%else%}评审{%endif%}</h4>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label col-xs-4 col-md-4">审核状态:</label>
+                        <div class="col-xs-6 col-md-6">
+                            <select class="form-control" name="check_status">
+                                <option value="1">审核通过
+                                <option value="0">审核不通过
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-xs-4 col-md-4">审核不通过原因:</label>
+                        <div class="col-xs-6 col-md-6">
+                            <textarea class="form-control" name="reason" ></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="id" value=""/>
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary saveCheck">确定</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(".check").click(function () {
+        $('#myModal').modal('show');
+    });
+    $(".saveCheck").click(function () {
+        var order_id = "{{data['id']}}";
+        var order_status = "{{data['status']}}";
+        if(order_status == 2){
+            var type = 0;
+        }else{
+            var type = 1;
+        }
+        var status = $('select[name="check_status"]').val();
+        var reason = $('textarea[name="reason"]').val();
+
+        $.ajax({
+            url: "{{url('/admin/order/check')}}",
+            type: 'post',
+            data: {
+                order_id: order_id,
+                type: type,
+                status: status,
+                reason: reason
+            },
+            success: function (res) {
+                if(res.error_code === 0){
+                    noty({
+                        type: "success",
+                        text: '操作成功',
+                        timeout: 4000
+                    });
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 1200)
+                }else {
+                    noty({
+                        type: "error",
+                        text: res.error_msg,
+                        timeout: 4000
+                    });
+                }
+            }
+        });
+    });
+</script> 

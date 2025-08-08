@@ -1,0 +1,33 @@
+<van-nav-bar title="我的订单" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+<scroll-view class="content" bindscrolltolower="reflashData" scroll-y style="padding-top: {{statusHeight + 44}}px">
+  <view class="tool-bar van-hairline--bottom">
+    <view class="tool-item {{item.type == currentIndex ? 'cur' : ''}}" bindtap="changeItem" wx:for="{{ toolList }}" wx:key="index" data-item="{{ item }}">
+      <text>{{item.name}}</text>
+      <view class="line"></view>
+    </view>
+  </view>
+  <view class="list-box">
+    <view class="list-item van-hairline--bottom" wx:for="{{ orderList }}" wx:key="index" data-item="{{ item }}">
+      <view class="status">{{item.status_name}}</view>
+      <view class="top" bindtap="copy" data-item="{{ item }}">
+        <van-image
+          width="80rpx"
+          height="80rpx"
+          fit="cover"
+          src="{{ item.thumb }}"
+        />
+        <view class="right">
+          <view class="orderid">订单编号：{{ item.order_sn }}</view>
+          <view class="name van-multi-ellipsis--l2">{{ item.shop_name }}</view>
+          <view class="time">结束时间：{{ item.end_time }}</view>
+        </view>
+      </view>
+      <view class="bottom-btns" wx:if="{{ item.status == 1 || item.status == 2 || item.status == 3 || item.status == 4 }}">
+        <van-button bindtap="giveUpOrder" data-orderid="{{ item.order_id }}">放弃</van-button>
+        <van-button bindtap="lookReason" wx:if="{{item.reason}}" data-reason="{{ item.reason }}">查看原因</van-button>
+        <van-button wx:if="{{item.status == 1}}" data-item="{{ item }}" class="btn" bindtap="goToUpload">去上传</van-button>
+        <van-button wx:if="{{item.status == 3}}" data-item="{{ item }}" class="btn" bindtap="goToUpload2">去评价</van-button>
+      </view>
+    </view>
+  </view>
+</scroll-view>

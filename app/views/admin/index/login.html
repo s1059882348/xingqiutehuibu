@@ -1,0 +1,218 @@
+{{content()}}
+{{ javascript_include('js/plugins/verify/gt.js') }}
+{{ stylesheet_link('assets/css/login.css') }}
+{{ javascript_include('assets/js/login.js') }}
+<div class="login">
+    <div class="logo">
+        <!--<img src="{{url('assets/img/logo.png')}}" alt="logo" />-->
+        <strong>{{system_name}}</strong></div>
+    <div class="box">
+        <div class="content">
+            <div class="form-vertical login-form" id="loginForm">
+                <h3 class="form-title">
+                    登录
+                </h3>
+
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-user"></i>
+                        <input type="text" name="username" class="form-control" placeholder="用户名"
+                               autofocus="autofocus"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" name="password" class="form-control" placeholder="密码"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="code" style="width:150px;float: left" name="password" class="form-control"
+                           placeholder="请输入验证码"/>
+                    <img src="{{url('web/code/image')}}" id="seccode"
+                         style="padding-right: 15px;float: left; margin-left: 10px;cursor: pointer;">
+
+                    <div style="clear: both"></div>
+                </div>
+                <div id="popup-captcha"></div>
+                <div class="form-group" style="margin:10px 0 10px 20px;">
+                    <label class="checkbox">
+                        <input type="checkbox" class="uniform" name="remember" value="1" checked>
+                        30天免登录
+                    </label>
+                </div>
+                <div class="form-group" style="text-align:center;">
+                    <button type="submit" id="popup-submit" class="submit btn btn-primary">
+                        登 录
+                        <i class="fa fa-angle-right"></i>
+                    </button>
+                </div>
+            </div>
+            <form class="form-vertical register-form" action="index.html" method="post"
+                  style="display: none;">
+                <h3 class="form-title">
+                    免费注册
+                </h3>
+
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-user"></i>
+                        <input type="text" name="username" class="form-control" placeholder="Username"
+                               autofocus="autofocus" data-rule-required="true"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" name="password" class="form-control" placeholder="Password"
+                               id="register_password" data-rule-required="true"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-ok"></i>
+                        <input type="password" name="password_confirm" class="form-control"
+                               placeholder="Confirm Password"
+                               data-rule-required="true" data-rule-equalTo="#register_password"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fa fa-envelope"></i>
+                        <input type="text" name="Email" class="form-control" placeholder="Email address"
+                               data-rule-required="true" data-rule-email="true"/>
+                    </div>
+                </div>
+
+                <div class="form-group spacing-top">
+                    <label class="checkbox">
+                        <input type="checkbox" class="uniform" name="remember" data-rule-required="true"
+                               data-msg-required="Please accept ToS first.">
+                        I agree to the
+                        <a href="javascript:void(0);">
+                            Terms of Service
+                        </a>
+                    </label>
+                    <label for="remember" class="has-error help-block" generated="true" style="display:none;">
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="back btn btn-default pull-left">
+                        <i class="fa fa-angle-left"></i>
+                        Back
+                        </i>
+                    </button>
+                    <button type="button" class="submit btn btn-primary pull-right">
+                        Sign Up
+                        <i class="fa fa-angle-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="inner-box" style="display:none;">
+            <div class="content">
+                <i class="fa fa-remove close hide-default">
+                </i>
+                <a href="#" class="forgot-password-link">
+                    忘记密码?
+                </a>
+
+                <form class="form-vertical forgot-password-form hide-default">
+                    <div class="form-group">
+                        <div class="input-icon">
+                            <i class="fa fa-envelope">
+                            </i>
+                            <input type="text" name="email" class="form-control" placeholder="Enter email address"
+                                   data-rule-required="true" data-rule-email="true"
+                                   data-msg-required="Please enter your email."
+                            />
+                        </div>
+                    </div>
+                    <button type="submit" class="submit btn btn-default btn-block">
+                        Reset your Password
+                    </button>
+                </form>
+                <div class="forgot-password-done hide-default">
+                    <i class="fa fa-ok success-icon">
+                    </i>
+        <span>
+          Great. We have sent you an email.
+        </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer" style="display:none;">
+        <a href="#" class="sign-up">
+            还没有账号？
+            <strong>
+                Sign Up
+            </strong>
+        </a>
+    </div>
+</div>
+<script>
+    $(function () {
+        document.onkeydown = function (e) {
+            var ev = document.all ? window.event : e;
+            if (ev.keyCode == 13) {
+                login();
+            }
+        }
+        $("#seccode").click(function () {
+            code();
+        });
+        //图形验证码操作
+        $("#popup-submit").click(function () {
+            login();
+        });
+
+    });
+
+    function login() {
+        if ($('[name=username]').val() == '') {
+            noty({
+                text: '请输入用户名！',
+                type: 'error'
+            });
+            return false;
+        }
+        if ($('[name=password]').val() == '') {
+            noty({
+                text: '请输入密码！',
+                type: 'error'
+            });
+            return false;
+        }
+        if ($('[name=code]').val() == '') {
+            noty({
+                text: '请输入验证码！',
+                type: 'error'
+            });
+            return false;
+        }
+        $.post("{{url('admin/index/ajaxLogin')}}", {
+            username: $('[name=username]').val(),
+            password: $('[name=password]').val(),
+            remember: $('[name=remember]').val(),
+            code: $('[name=code]').val()
+        }, function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+                code();
+            } else {
+                window.location.href = "{{backURL ? backURL : url('admin/index/index')}}";
+            }
+            return false;
+        });
+    }
+
+    function code() {
+        $("#seccode").attr('src', "{{url('web/code/image')}}?" + Math.random() * 5);
+    }
+
+</script>

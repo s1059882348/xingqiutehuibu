@@ -1,0 +1,39 @@
+<van-nav-bar title="我的" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <view class="header-user">
+    <image src="{{ user.userid? user.avatar:'/icons/user-header.png'}}"></image>
+    <view class="user-box" wx:if="{{ user.userid }}">
+      <view class="user-name">{{ user.nickname }}</view>
+      <view class="is-vip" wx:if="{{ user.level == 2 }}">VIP会员</view>
+    </view>
+    <view class="login" wx:else>
+      <van-button open-type="getUserInfo" bindgetuserinfo="getUserInfoFun" type="primary" size="mini">授权登录</van-button>
+    </view>
+  </view>
+  <view class="ad-box">
+    <van-image
+      class="img"
+      width="100%"
+      height="100%"
+      fit="contain"
+      lazy-load
+      src="{{image}}"
+    />
+  </view>
+  <van-cell-group class="user-group">
+    <van-cell icon="/icons/me1.png" title="我的余额" value="{{ user.userid ? user.finance - 0 + '元' : '' }}" is-link bindtap="godetail" data-url="/pages/balance/index" />
+    <van-cell icon="/icons/me2.png" title="全部订单" is-link bindtap="godetail" data-url="/pages/order/index" />
+    <van-cell icon="/icons/me3.png" title="我的特惠圈" is-link bindtap="godetail" data-url="/pages/myClub/index" />
+    <van-cell icon="/icons/me4.png" title="会员中心" is-link bindtap="goVipCenter" data-url="/pages/menberCenter/index" />
+    <van-cell icon="/icons/me5.png" title="在线客服" is-link url="/pages/service/index" />
+    <van-cell icon="/icons/me6.png" title="招商加盟" is-link url="/pages/join/index" />
+    <van-cell icon="/icons/me7.png" title="设置" is-link bindtap="godetail" data-url="/pages/setting/index" />
+  </van-cell-group>
+</view>
+<van-popup class="noBg" show="{{ showGetPhone }}" close-on-click-overlay="{{ false }}">
+  <view class="getPhone">
+    <view class="welcome">欢迎加入星球特惠部</view>
+    <image src="/icons/welcome.png"></image>
+    <van-button open-type="getPhoneNumber" bindgetphonenumber="getPhoneFun" type="primary" round>绑定手机号，抢优惠名额</van-button>
+  </view>
+</van-popup>

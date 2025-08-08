@@ -1,0 +1,19 @@
+{{content()}}
+<style>
+    html,body{
+        margin: 0;
+    }
+    iframe{
+        display: block;
+        float: left;
+        overflow: auto;
+    }
+</style>
+<div style="clear: both;width: 100%;height: 100%">
+    <iframe src="{{url}}" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes"></iframe>
+</div>
+<script>
+    var w=$(window).width();/*屏幕的宽度*/
+    var h=$(window).height();/*屏幕的宽度*/
+    $("iframe").css("width",w).css("height",h);
+</script>

@@ -1,0 +1,110 @@
+{{content()}}
+<!-- 专题编辑部分 -->
+<div class="row">
+  <div class="content">
+    <div class="box-default box">
+      <div class="box-header bg-gray">
+          新增/编辑权限
+      </div>
+      <div class="box-body">
+          <form class="form-horizontal" id="mainForm">
+            <div class="form-group">
+              <label class="col-md-2 control-label">
+                <i class="fa fa-asterisk text-danger"></i>权限名称
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" name="name" value="{{data['name']}}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-md-2 control-label">
+                <i class="fa fa-asterisk text-danger"></i>控制器
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" name="controller" value="{{data['controller']}}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-md-2 control-label">
+                <i class="fa fa-asterisk text-danger"></i>操作
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" name="action" value="{{data['action']}}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-md-2 control-label">
+                <i class="fa fa-asterisk text-danger"></i>排序
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" name="sort" value="{{data['sort']}}">
+              </div>
+            </div>
+            <div class="form-group" >
+              <label class="col-md-2 control-label">
+                默认显示
+              </label>
+              <div class="col-md-10">
+                <label class="radio-inline abcd" >
+                    <input type="radio" name="isshow" value="1" {%if data['isshow']==1 or !data%}checked{%endif%}>
+                  是
+                </label>
+                <label class="radio-inline ao">
+                  <input type="radio" name="isshow" value="0" {%if data['isshow']==0%}checked{%endif%}>
+                  否
+                </label>
+              </div>
+            </div>
+
+          <div class="form-actions">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="col-md-offset-3 col-md-9">
+                  <a href="#" class="btn btn-primary save">保存&关闭</a>
+                  <a href="#" class="btn btn-default save" data-reload="true">保存</a>
+                  <a href="#" class="btn btn-default cancle" >取消</a>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+          <input type="hidden" name="id" value="{{data['id']}}">
+          {%if data%}
+          <input type="hidden" name="pid" value="{{data['pid']}}">
+          {%else%}
+          <input type="hidden" name="pid" value="{{params['pid']}}">
+          {%endif%}
+          </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+//提交保存。注意：绑定内容是即时生效的，而不不需要点击保存
+$(".save").click(function(event) {
+    var reload = $(this).data('reload');
+    $.post("{{url('admin/aclresource/ajaxEditPost')}}", $("#mainForm").serialize(), function(res) {
+        $.noty.closeAll();
+        if(res.error_code != 0){
+            noty({
+                text: res.error_msg,
+                type: 'error'
+            });
+        }else{
+            if(reload){
+                window.location.href = "{{url('admin/aclresource/edit')}}?id="+res.id;
+            }else{
+               window.location.href = "{{url('admin/aclresource/index')}}";
+            }
+        }
+    });
+    return false;
+});
+
+//取消
+    $('.cancle').click(function(event){
+      window.location.href = "{{url('admin/aclresource/index')}}";
+        return false;
+    })
+
+</script>

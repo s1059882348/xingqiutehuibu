@@ -1,0 +1,87 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                编辑
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>名称
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="title" value="{{data['title']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>周期
+                        </label>
+
+                        <div class="col-md-10">
+                            {%for k,v in vip_term%}
+                            <input type="radio" name="term" value="{{k}}" {%if data['term']==k%}checked{%endif%}>{{v}}
+                            {%endfor%}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>价格
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="price" value="{{data['price']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            原价
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="ori_price" value="{{data['ori_price']}}">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save">保存&关闭</a>
+                                    <a href="#" class="btn btn-default cancle">取消</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="id" value="{{data['id']}}">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        $.post("{{url('admin/member/ajaxSavePostShip')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.history.go(-1);
+            }
+        });
+        return false;
+    });
+
+    //取消
+    $('.cancle').click(function(event){
+        window.location.href = "{{url('admin/member/ship')}}";
+        return false;
+    })
+</script>

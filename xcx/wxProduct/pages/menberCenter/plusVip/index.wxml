@@ -1,0 +1,44 @@
+<!--pages/index/detail/index.wxml-->
+<van-nav-bar left-arrow title="{{header.title}}" bind:click-left="onClickLeft" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="header-bg"></view>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <view class="content-box">
+    <view class="wapper">
+      <view class="card-box">
+        <van-image
+          round
+          width="120rpx"
+          height="120rpx"
+          src="{{ user.userid? user.avatar:'/icons/user-header.png' }}"
+          fit="cover"
+        />
+        <view class="username">{{ user.nickname }}</view>
+        <image class="vip-logo" src="/icons/vip-icon.png"></image>
+        <view class="msg">{{detail.vip_end_time}} 到期</view>
+      </view>
+      <view class="vip">
+        <view class="total">
+          <text>累计享受会员优惠</text>
+          <view class="total-price">{{ total }}元</view>
+        </view>
+        <view class="price-list">
+          <view class="pirce-item" wx:for="{{ priceLsit }}" wx:key="index">
+            <view class="times">{{ item.complet_time }}</view>
+            <view class="prices">+{{ item.vip_amount }}</view>
+          </view>
+        </view>
+        <view class="showMore" bindtap="showMore">查看更多</view>
+      </view>
+      <view class="vip-box {{ item.id == currentId ? 'cur' : '' }}" bindtap="chooseVip" data-item="{{ item }}" wx:for="{{ detail.ship_list }}" wx:key="index">
+        <view class="time">{{ item.title }}</view>
+        <view class="price-box">
+          <view class="yuan-price">{{ item.ori_price-0 }}元</view>
+          <view class="price">{{ item.price - 0 }}元</view>
+        </view>
+      </view>
+      <view class="join-vip">
+        <van-button round class="join-btn" bindtap="getVip">立即续费</van-button>
+      </view>
+    </view>
+  </view>
+</view>

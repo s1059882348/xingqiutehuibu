@@ -1,0 +1,176 @@
+{{content()}}
+<style>
+    .search-input{
+
+    }
+</style>
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                订单列表
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <span style="color:red;" class="check_order_intro"></span>
+            </div>
+            <audio src="/img/1591972118185273.mp3" id="tip-audio"></audio>
+            <div class="box-body">
+                <div class="row" style="margin-bottom: 12px">
+                    <div class="col-md-6">
+                        <form class="form-inline queryForm">
+                            <!-- 关键词搜索 -->
+                            <div class="input-group" style="width:300px;">
+                                    <span class="input-group-addon">
+                                    <i class="fa fa-search"></i>
+                                    </span>
+                                <input type="text" class="form-control input-width-xlarge" name="keyword"
+                                       value="{{params['keyword']}}" placeholder="订单编号、商家名称、用户昵称">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" name="status" >
+                                    <option value="">全部</option>
+                                    {%for k,v in order_status%}
+                                    <option value="{{k}}" {%if params['status']==k%}selected{%endif%}>{{v}}</option>
+                                    {%endfor%}
+                                </select>
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <span>订单创建时间：</span>
+                                <input type="text" class="form-control date" name="create_time1" value="{{params['create_time1']}}"
+                                       placeholder="" style="width:106px">
+                                <span class="fl" style="margin:8px 11px 0 10px;color: #999;">~</span>
+                                <input type="text" class="form-control date" name="create_time2" value="{{params['create_time2']}}"
+                                       placeholder="" style="width:106px;">
+                            </div>
+                            <div class="form-group">
+                                <span>订单完成时间：</span>
+                                <input type="text" class="form-control date" name="complete_time1" value="{{params['complete_time1']}}"
+                                       placeholder="" style="width:106px;">
+                                <span class="fl" style="margin:8px 11px 0 10px;color: #999;">~</span>
+                                <input type="text" class="form-control date" name="complete_time2" value="{{params['complete_time2']}}"
+                                       placeholder="" style="width:106px;">
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <a href="{{url('admin/order/ajaxExportExcel')}}?keyword={{params['keyword']}}&status={{params['status']}}&create_time1={{params['create_time1']}}&create_time2={{params['create_time2']}}&complete_time1={{params['complete_time1']}}&complete_time2={{params['complete_time2']}}" class="btn btn-default">导出EXCEL</a>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                    <tr role="row">
+                        <th>ID</th>
+                        <th>订单编号</th>
+                        <th width="300">商家名称</th>
+                        <th>用户昵称</th>
+                        <th>商家返现</th>
+                        <th>实际返现</th>
+                        <th>平台抽成</th>
+                        <th>平台扣点</th>
+                        <th>状态</th>
+                        <th>下单时间</th>
+                        <th>完成时间</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody role="alert" aria-live="polite" aria-relevant="all">
+                    {%for k,v in data%}
+                    <tr class="odd">
+                        <td>
+                            {{v['id']}}
+                        </td>
+                        <td>
+                            {{v['order_sn']}}
+                        </td>
+                        <td>
+                            {{v['name']}}
+                        </td>
+                        <td>
+                            {{v['nickname']}}
+                        </td>
+                        <td>
+                            {{v['shangjia_fanxian']}}
+                        </td>
+                        <td>
+                            {{v['amount']}}
+                        </td>
+                        <td>
+                            {{v['vip_amount']}}
+                        </td>
+                        <td>
+                            {{v['point_money']}}
+                        </td>
+                        <td>
+                            {{v['status_name']}}
+                        </td>
+                        <td>
+                            {{v['create_time']}}
+                        </td>
+                        <td>
+                            {{v['complete_time']}}
+                        </td>
+                        <td>
+                            <a href="{{url('admin/order/detail?id=')}}{{v['id']}}">查看</a>
+                        </td>
+                    </tr>
+                    {%endfor%}
+                    </tbody>
+                </table>
+                <div class="row">
+                    <div class="col-md-12">
+                        {{page}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //搜索触发
+    $('.date').on('blur',function(){
+        $(this).parents(".queryForm:first").submit();
+    });
+    $('.input-group-addon').on('click',function(){
+        $(this).parents(".queryForm:first").submit();
+    });
+
+    //待审核订单数量
+    var optip=false;
+    var firstClick = 0;
+    needCheck();
+    window.setInterval(needCheck,60*1000);
+    function needCheck(){
+        var bb = $("#tip-audio")[0];
+        $.post("{{url('admin/order/needCheckOrder')}}", {}, function (res) {
+            if (res.error_code == 0) {
+                if(res.num > 0){
+                    $('.check_order_intro').text('现在有'+res.num+'个订单需要审核');
+                    if(optip==false){
+                        bb.play();
+                        optip=true;
+                    }else{
+                        bb.pause();
+                        optip=false;
+                    }
+                    (function($){//监听语音结束
+                        bb.addEventListener("ended",function(){
+                            bb.pause();
+                            optip=false;
+                        },false);
+                    })(jQuery);
+                }
+            }
+        });
+    }
+    //为了触发音频播放
+    $("#tip-audio").parent().parent().click(function(){
+        if(firstClick == 0){
+            optip=false;
+            needCheck();
+            firstClick = 1;
+        }
+    });
+</script>

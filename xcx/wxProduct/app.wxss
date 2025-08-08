@@ -1,0 +1,10 @@
+@import "./miniprogram_npm/@vant/weapp/common/index.wxss";
+page{
+  height: 100%;
+  position: relative;
+  background: #fff;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.van-image__loading,.van-image__error{
+  background: #ccc !important;
+}

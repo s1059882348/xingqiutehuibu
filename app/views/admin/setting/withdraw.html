@@ -1,0 +1,70 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray ">
+                提现规则配置
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            提现门槛
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[start_money]" value="{{data['start_money']}}" placeholder="">元
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            提现手续费
+                        </label>
+
+                        <div class="col-md-10">
+                            <div>
+                                <input type="radio" name="setting[service_fee_type]" value="1" {%if data['service_fee_type']==1 or data['service_fee_type']==''%}checked{%endif%}>
+                                每次提现
+                                <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[service_fee]" value="{{data['service_fee']}}" placeholder="请输入金额">元
+                            </div>
+                            <div style="margin-top:20px;">
+                            <input type="radio" name="setting[service_fee_type]" value="2" {%if data['service_fee_type']=='2' %}checked{%endif%}>
+                                每次提现金额的
+                            <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[service_fee_percent]" value="{{data['service_fee_percent']}}" placeholder="请输入百分比">%
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="key" value="{{key}}">
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save" data-reload="true">保存</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        var reload = $(this).data('reload');
+        $.post("{{url('admin/setting/ajaxSettingPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+        return false;
+    });
+</script>

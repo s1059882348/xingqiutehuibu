@@ -1,0 +1,44 @@
+<van-nav-bar title="上传订单凭证" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <van-cell-group>
+    <van-cell class="{{ username ? 'input': '' }}" title="{{ type==2 ? '饿了么用户名' : '美团用户名' }}" is-link="{{ username ? false : true }}" bindtap="goSetUsername"  value="{{ username ? username :'请选择用户名' }}" />
+    <van-field
+      class="input"
+      label="订单号"
+      value="{{ order_sn }}"
+      placeholder="请输入订单号"
+      input-align="right"
+      bind:change="orderChange"
+    />
+    <van-field
+      class="input"
+      label="订单金额"
+      value="{{ price }}"
+      placeholder="请输入订单金额"
+      input-align="right"
+      type="digit"
+      bind:change="priceChange"
+    />
+  </van-cell-group>
+  <van-cell-group>
+    <van-cell title="订单凭证（订单截图）">
+      <van-button wx:if="{{ upUrl.length == 0 }}" round plain size="small" color='#FF5801' slot="right-icon" class="upload" bindtap="uploadFun">上传</van-button>
+      <van-button wx:else round plain size="small" color='#FF5801' slot="right-icon" class="upload" bindtap="preImg">预览</van-button>
+    </van-cell>
+  </van-cell-group>
+  <view class="txt">- 订单凭证示例 -</view>
+  <view class="img-box">
+    <van-image
+      class="img"
+      width="100%"
+      height="100%"
+      fit="cover"
+      lazy-load
+      src="{{image}}"
+      bindtap="pingjian"
+    />
+  </view>
+
+  <van-button round class="call-phone"  bindtap="submit">提交</van-button>
+</view>

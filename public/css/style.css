@@ -1,0 +1,646 @@
+.bg-login{
+    background: url("../images/bg.png") no-repeat;
+    background-size: cover;
+}
+body,html{
+    min-height: 100%;
+}
+.title-bg{
+    background: url("../images/titleBg.png") no-repeat;
+    background-size: cover;
+    width: 448px;
+    height: 75px;
+}
+.sign-list{
+    width: 285px;
+    margin-top: 107px;
+}
+.sign-input{
+    display: block;
+    width:100%;
+    height:44px;
+    padding: 12px 10px;
+    background-color:rgba(0,0,0,0.15) !important;
+    border:1px solid rgba(255,255,255,1);
+    font-size:14px;
+    font-weight:400;
+    color:rgba(255,255,255,1);
+    line-height:20px;
+}
+input::-webkit-input-placeholder {
+    color: #fff;
+}
+input::-webkit-input-placeholder {
+    color: #fff;
+}
+input::-webkit-input-placeholder {
+    color: #fff;
+}
+/* 火狐浏览器 */
+input::-moz-placeholder {
+    color: #fff;
+}
+input::-moz-placeholder {
+    color: #fff;
+}
+input::-moz-placeholder {
+    color: #fff;
+}
+.sign-code{
+    width:84px;
+    height:44px;
+    display: block;
+}
+.checkbox-lable div {
+    position: absolute;
+    top: 4px;
+    z-index: 1;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #fff;
+    border-radius: 2px;
+}
+.checkbox-lable{
+    position: relative;
+    display: block;
+}
+.checkbox-lable input:checked+div {
+    background: #FF4F53;
+    border: none;
+}
+.checkbox-lable input:checked+div i {
+    background: url("../images/xieyi.png") no-repeat;
+    background-size: 8px 5px;
+    width: 8px;
+    display: inline-block;
+    height: 5px;
+    position: relative;
+    top: -8px;
+    left: 2px;
+}
+.radio-lable div{
+    border-radius: 50%;
+}
+.radio-lable input:checked+div i{
+    background: #fff;
+    background-size: 100% 100%;
+    border-radius: 50%;
+    width: 4px;
+    height: 4px;
+    top: -9px;
+    left: 4px;
+}
+.sign-Free{
+    margin-top: 15px;
+}
+.sign-Free span{
+    font-size:12px;
+    font-weight:400;
+    color:rgba(255,255,255,1);
+    line-height:17px;
+    padding-left: 4px;
+}
+.btn-login{
+    background:rgba(255,79,83,1);
+    border-radius:22px;
+    padding: 11px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #FFFFFF;
+    display: block;
+    text-align: center;
+}
+.uniform{
+    opacity: 0;
+}
+.foot-login{
+    height:60px;
+    background:rgba(0,0,0,0.8);
+    width: 100%;
+    font-size:12px;
+    font-weight:400;
+    color:rgba(153,153,153,1);
+    line-height:60px;
+    text-align: center;
+    /* position: fixed; */
+    bottom: 0;
+    left:0;
+}
+.external-title{
+    background: url("../images/titleimg.png") no-repeat center;
+    width: 100%;
+    height: 100px;
+    background-size: cover;
+    padding: 32px 30px;
+    font-size:28px;
+    font-weight:bold;
+    color:rgba(255,255,255,1);
+    line-height:37px;
+}
+.type-div{
+    background:rgba(255,255,255,1);
+    border-radius:20px;
+    padding: 7px 0;
+    border:1px solid rgba(204,204,204,1);
+    height: 40px;
+}
+.type-div select{
+    height: 26px;
+    padding: 0 40px 0 20px;
+    font-size:14px;
+    float: left;
+    color:rgba(153,153,153,1);
+    line-height:19px;
+    border: none;
+    border-right: 1px solid rgba(229,229,229,1);
+    background: url("../images/xiala.png") no-repeat center right 11px;
+    background-size: 10px 6px;
+}
+.type-div select:last-child{
+    border-right: none;
+}
+.search-div {
+    background: #fff;
+    float: left;
+    width: 215px;
+    position: relative;
+    border-radius: 0 25px 25px 0;
+    height: 100%;
+}
+.search-div input {
+    outline: none;
+    width: 120px;
+    height: 100%;
+    border: none;
+    font-size:14px;
+    color:#999;
+    line-height:19px;
+    background-size: 18px 18px;
+    padding-right: 20px;
+}
+.searchBtn {
+    position: absolute;
+    cursor: pointer;
+    right: 20px;
+    display: block;
+    top: 2px;
+    background: url("../images/search2x.png") no-repeat;
+    width: 18px;
+    background-size: 100% 100%;
+    height: 18px;
+}
+
+.search-div input::-webkit-input-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+.search-div input::-webkit-input-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+.search-div input::-webkit-input-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+/* 火狐浏览器 */
+.search-div input::-moz-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+.search-div input::-moz-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+.search-div input::-moz-placeholder,.foot-login-input::-webkit-input-placeholder {
+    color: #CCCCCC;
+}
+.export-a{
+    font-size:16px;
+    color:rgba(255,255,255,1);
+    line-height:21px;
+    padding: 10px 30px;
+    cursor: pointer;
+    background:rgba(52,142,93,1);
+    box-shadow:0px 2px 5px 0px rgba(52,142,93,0.5);
+    border-radius:3px;
+    height: 40px;
+}
+.export-a:hover{
+    background: #2F7F54;
+}
+.export-a i{
+    background: url("../images/excel.png") no-repeat;
+    background-size: 20px 20px;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    display: block;
+    float: left;
+}
+.content-table .content-head{
+    width: 100%;
+    /*  display: block;*/
+    background: #6BCACA;
+}
+.content-table{
+    width: 100%;
+    box-shadow: 0 1px 5px 0 rgba(0,0,0,0.15);
+    border-radius: 0 0 3px 3px;
+    height: auto;
+}
+.content-table .content-head th{
+    text-align: center;
+}
+.content-table tr{
+    border-bottom: 1px solid #EEEFF1;
+    background: white;
+}
+.content-table tr{
+    text-align:center;/** 设置水平方向居中 */
+    vertical-align:middle/** 设置垂直方向居中 */
+}
+.content-table tr td{
+    padding: 14px 0 10px 0 !important;
+}
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+    padding: 12px;
+}
+.table-striped thead tr th {
+    font-size: 14px;
+    color: #FFFFFF;
+    line-height: 22px;
+}
+.table-striped tr td{
+    font-size:14px;
+    color:rgba(102,102,102,1);
+    line-height:27px;
+}
+.content-tr:hover {
+    cursor: pointer;
+    background: #F6F8F8 !important;
+}
+.paging-flex {
+
+}
+.paging-flex-sty{
+    position: absolute;
+    bottom: 0;
+    /*left: 6.5%;*/
+    left: 0;
+    z-index: 10;
+    width: 1180px;
+}
+.paging-sty{
+}
+.paging-flex .paging {
+    background: #fff;
+    height: 70px;
+    border-radius: 0 0 3px 3px;
+    padding-right: 20px;
+    box-shadow: 0 1px 5px 1px rgba(0,0,0,0.1);
+}
+.paging-div {
+    height: 40px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333333;
+    line-height: 40px;
+}
+.paging-div .pagem-span {
+    margin-right: 10px;
+}
+
+.paging-div>div {
+    float: left;
+}
+.pagem-span {
+    margin-left: 10px;
+}
+select.input-sm {
+    height: 30px;
+    line-height: 30px;
+}
+.totalPage>span {
+    color: #FF4F53;
+    margin: 0 5px;
+}
+.paging-div .pagem-span {
+    margin-right: 10px;
+}
+.page-div {
+    margin-left: 20px;
+}
+.pagination>li {
+    display: inline;
+}
+.pagination-li span{
+    border-radius: 4px;
+}
+.pagination>li>a, .pagination>li>span {
+    padding: 0;
+    width: 26px;
+    text-align: center;
+    line-height: 26px;
+    height: 26px;
+    font-size: 12px;
+    color: #333333;
+}
+.pagination .active a{
+    border-radius: 50%;
+    color: #fff;
+    background:rgba(255,79,83,1);
+}
+.pagination .right-a:hover {
+    background: url("../images/arrow.png") no-repeat 0 -14px;
+}
+.pagination .right-a,.pagination .left-a{
+    width: 6px;
+    height: 11px;
+}
+.pagination .left-a:hover{
+    background: url("../images/arrow.png") no-repeat 0 0;
+    background-size: 100% 100%;
+}
+.pagination .right-a:hover{
+    background: url("../images/arrow.png") no-repeat;
+    background-size: 100% 100%;
+}
+.pagination .right-a,.pagination .left-a {
+    background-size: 100% 100%;
+    margin: 8px 0 0 20px;
+    background: url("../images/arrow.png") no-repeat 0 0;
+    background-size: 100% 100%;
+    cursor: pointer;
+}
+.pagination .left-a{
+    margin-right: 20px;
+}
+.pageD{
+    cursor: pointer;
+    font-size:14px;
+    display: block;
+    color:rgba(51,51,51,1);
+    float: left;
+}
+.pageD:hover{
+    color: #FF4F53;
+}
+.foot-login-flex{
+    background:rgba(255,255,255,1);
+    border-radius:4px;
+    width: 300px;
+}
+.foot-login-title{
+    height:36px;
+    background:rgba(107,202,202,1);
+    position: relative;
+    font-size:12px;
+    text-align: center;
+    font-weight:bold;
+    color:rgba(255,255,255,1);
+    line-height:36px;
+    border-radius:4px 4px 0px 0px;
+}
+.foot-login-title i{
+    cursor: pointer;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: url("../images/colse.png") no-repeat;
+    background-size: 100% 100%;
+    right: 10px;
+    top: 10px;
+}
+.foot-login-box{
+    padding: 20px 50px 50px;
+}
+.foot-login-box .txt{
+    font-size:14px;
+    color:rgba(102,102,102,1);
+    line-height:19px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.foot-login-box input{
+    font-size:14px;
+    color:rgba(153,153,153,1);
+    line-height:19px;
+    display: block;
+    background-color:rgba(255,255,255,1) !important;
+    height: 44px;
+    padding: 0 10px;
+    border-radius:4px;
+    border:1px solid rgba(204,204,204,1);
+}
+.foot-login-box a{
+    border-radius:4px;
+    padding: 13px 0;
+    height: 44px;
+}
+.btn-login:hover{
+    cursor: pointer;
+    background: rgb(235, 73, 76);
+}
+.erweima-page{
+    background:rgba(255,255,255,1);
+    box-shadow:0px 1px 5px 0px rgba(0,0,0,0.1);
+    border-radius:3px;
+    width: 679px;
+    text-align: center;
+    padding: 60px 0 90px 0;
+}
+.erweima-p1{
+    font-size:32px;
+    font-weight:bold;
+    color:rgba(51,51,51,1);
+    line-height:42px;
+}
+.erweima-p2{
+    font-size:22px;
+    margin-top: 6px;
+    color:rgba(51,51,51,1);
+    line-height:35px;
+}
+.Entry-p{
+    font-size:28px;
+    margin-top: 80px;
+    font-weight:bold;
+    color:rgba(51,51,51,1);
+    line-height:37px;
+}
+.erweima-box{
+    width:220px;
+    padding: 10px;
+    height:220px;
+    margin-top: 40px;
+    background:rgba(255,255,255,1);
+    border-radius:4px;
+    border:1px solid rgba(225,225,225,1);
+}
+.erweima-box img{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.system-p1{
+    font-size:16px;
+    margin-top: 130px;
+    font-weight:bold;
+    color:rgba(51,51,51,1);
+    line-height:21px;
+}
+.system-p2,.system-p3{
+    font-size:14px;
+    margin-top: 15px;
+    color:rgba(51,51,51,1);
+    line-height:19px;
+}
+.system-p3{
+    margin-top: 10px;
+}
+.system-p4{
+    font-size:14px;
+    margin-top: 17px;
+    color:rgba(153,153,153,1);
+    line-height:19px;
+}
+
+/*新增样式*/
+.Registration-mark{
+    font-size: 22px;
+    font-weight: bold;
+}
+.addBox{
+    padding:10px 0 20px 0;
+    color: #333;
+}
+.addList{
+    height: auto;
+    margin-top: 40px;
+}
+.addList>div{
+    float: left;
+}
+.addList>div+div{
+    margin-left: 30px;
+}
+.spSty{
+    font-size: 14px;
+    color: #151515;
+    padding: 10px 0;
+    text-align: right;
+    width: 250px;
+    margin-right: 10px;
+    line-height: 19px;
+}
+.addList .check-div{
+    margin: 11px 10px 0 0;
+}
+.titleDiv{
+    width: 600px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    font-size: 14px;
+    line-height: 40px;
+    border-radius: 3px;
+}
+.mar{
+    margin-top: 0;
+}
+.titleInput{
+    width: 554px;
+    height: 36px;
+    padding: 0 10px;
+    color: #333;
+    border: none;
+}
+.listInput{
+    background-color: #FFFFFF !important;
+    border: 1px solid #CCCCCC;
+    border-radius: 3px;
+    width: 100px;
+    height: 40px;
+    padding: 0 10px;
+}
+.extract:hover,.upload-div div a:hover{
+    color:  #FF4F53;
+}
+.addBox{
+    padding:10px 0 20px 30px;
+    color: #333;
+}
+.abstract-text textarea{
+    width: 598px;
+    height: 120px;
+    font-family: "微软雅黑";
+    background: #FFFFFF;
+    padding: 10px 10px ;
+    border: 1px solid #CCCCCC;
+    border-radius: 3px;
+}
+.abstract-text{
+    position: relative;
+    border-radius: 4px;
+}
+.abstract-text .tips{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: #666666;
+}
+.abstract-text textarea{
+    color: #333;
+}
+.addList .sty-box{
+    width: 70%;
+    margin-left: 0;
+}
+.styInput-box .choice-li input{
+    color: #FF4F53;
+    background: #fff;
+    box-shadow: 0 1px 5px 0 rgba(0,0,0,0.10);
+}
+.styInput-box .choice-li:after{
+    bottom: -6px;
+}
+.listInput-span{
+    margin-left: 10px;
+    font-size: 14px;
+    color: #151515;
+    padding: 10px 0;
+    margin-right: 10px;
+    line-height: 19px;
+}
+.sign-Free-sty .checkbox-lable div{
+    border: 1px solid #333;
+}
+.sign-Free-sty label{
+    margin-top: 11px;
+}
+.sign-Free-sty label+label{
+    margin-left: 20px;
+}
+.btn-danger{
+    border: none;
+    padding: 11px 26px;
+    color: #fff;
+    cursor: pointer;
+    background: #FF6C60;
+    line-height: 19px;
+    box-shadow: 0 2px 5px 0 rgba(255,108,96,0.50);
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+}
+.btn-default {
+    background: #FFFFFF;
+    border: 1px solid #6BCACA;
+    border-radius: 2px;
+    font-size: 14px;
+    color: #6BCACA;
+    line-height: 19px;
+    padding: 11px 26px;
+    cursor: pointer;
+}
+.btn-lg {
+    padding: 13px 57px !important;
+    font-size: 18px !important;
+}

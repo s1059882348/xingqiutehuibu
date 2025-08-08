@@ -1,0 +1,53 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray ">
+                系统配置
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">
+                            启用后台操作日志：
+                        </label>
+                        <div class="col-md-8" style="padding-top: 7px;">
+                            <input type="radio" {%if data['enableadminlog'] == 1%}checked{%endif%} name="setting[enableadminlog]" value="1">是
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" {%if data['enableadminlog'] == 0 or !data%}checked{%endif%} name="setting[enableadminlog]" value="0">否
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="key" value="{{key}}">
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save" data-reload="true">保存</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        var reload = $(this).data('reload');
+        $.post("{{url('admin/setting/ajaxSettingPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+        return false;
+    });
+</script>

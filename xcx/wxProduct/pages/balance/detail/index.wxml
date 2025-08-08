@@ -1,0 +1,35 @@
+<!--pages/balance/index.wxml-->
+<van-nav-bar title="余额明细" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <view class="date-box" bindtap="showDateFun">
+    <view class="theDate">{{ dateValue }}</view>
+    <van-icon name="arrow-down" />
+  </view>
+  <view class="cont">
+    <view class="price-list">
+      <view class="list-item van-hairline--bottom" wx:for="{{ priceList }}" wx:key="index">
+        <view class="left">
+          <view class="name van-multi-ellipsis--l2">{{ item.shop_name }}</view>
+          <view class="time">{{ item.create_time }}</view>
+        </view>
+        <view class="price">{{ item.money }}</view>
+      </view>
+    </view>
+  </view>
+  <van-popup
+    show="{{ showDate }}"
+    closeable
+    position="bottom"
+    bind:close="onClose"
+    closeable="{{ false }}"
+  >
+    <van-datetime-picker
+      type="year-month"
+      value="{{ currentDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onConfirm"
+      bind:cancel="onClose"
+    />
+  </van-popup>
+</view>

@@ -1,0 +1,398 @@
+{{content()}}
+<style>
+    .fixed_box{
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        background: rgba(0,0,0,0.5);
+        z-index: 100;
+        display: none;
+    }
+    #map {
+        position: absolute;
+        margin-left: 13%;
+    }
+
+    #allmap {
+        position: absolute;
+        width: 200%;
+        height: 2000%;
+        top: 50px;
+        border: 1px solid gray;
+        overflow: hidden;
+        z-index: 1;
+    }
+</style>
+<div class="fixed_box">
+    <div id="map">
+        <input id="text_" type="text" value="" style="margin-right:30px;" placeholder="要查询的地址"/>
+        <input type="button" value="查询" onclick="searchByStationName();"/>
+        <input type="button" id="guanbi"  value="关闭"/>
+        <div id="allmap"></div>
+    </div>
+</div>
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                新增/编辑商家
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家名称
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" name="name" value="{{data['name']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            商家法人姓名
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="legal_person_name" value="{{data['legal_person_name']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家分类
+                        </label>
+                        <div class="col-md-3">
+                            <select class="form-control" name="category_id" >
+                                {%for k,v in categoryList%}
+                                <option value="{{k}}" {%if data['category_id']==k%}selected{%endif%}>{{v}}</option>
+                                {%endfor%}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            商家地址
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="address" value="{{data['address']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家经纬度
+                        </label>
+
+                        <div class="col-md-5">
+                            <input id="result_" type="text" class="form-control" name="lon_lat" value="{{data['lon_lat']}}" placeholder="类似104.54,30.31，经度在前，纬度在后，中间英文逗号隔开">
+                            <a id="getmap" href="javascript:void(0);">点击获取</a>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            商家手机号
+                        </label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" name="phone" value="{{data['phone']}}" >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            商家类型
+                        </label>
+                        <div class="col-md-10">
+                            <input type="radio" {%if data['type'] == 1 or !data%}checked{%endif%} name="type" value="1">美团
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" {%if data['type'] == 2%}checked{%endif%} name="type" value="2">饿了么
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            是否首页显示
+                        </label>
+                        <div class="col-md-10">
+                            <input type="radio" {%if data['is_show'] == 1%}checked{%endif%} name="is_show" value="1">显示
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" {%if data['is_show'] == 0 or !data%}checked{%endif%} name="is_show" value="0">不显示
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家logo图
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image1">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="thumb" value="{{data['thumb']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['thumb']}}" id="image_preview"
+                                 style="{%if !data['thumb']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸344*240</span></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家介绍图
+                        </label>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default" id="image2">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" readonly placeholder="一次可以上传多张图片">
+                            </div>
+                            <div class="help-block">建议尺寸700*220</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <!--图片预览-->
+                        </label>
+                        <div class="col-md-10">
+                            <ul id="imgContent">
+                                {%if data['images']%}
+                                {%for k,v in data['images']%}
+                                <li class="row">
+                                    <div class="col-xs-4">
+                                        <img style="max-width: 150px;" src="{{v}}">
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <p><button type="button" class="btn btn-sm btn-danger img-remove">删除</button></button></p>
+                                        <p><button type="button" class="btn btn-sm btn-default img-up"><i class="fa fa-sort-asc"></i></button></p>
+                                        <p><button type="button" class="btn btn-sm btn-default img-down"><i class="fa fa-sort-desc"></i></button></p>
+                                    </div>
+                                    <input type="hidden" name="images[]" value="{{v}}">
+                                </li>
+                                {%endfor%}
+                                {%endif%}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            优惠流程内容
+                        </label>
+                        <div class="col-md-10">
+                            <script type="text/plain" id="myEditor1" name="intro1">{{data['intro1']}}</script>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            特殊说明内容
+                        </label>
+                        <div class="col-md-10">
+                            <script type="text/plain" id="myEditor2" name="intro2">{{data['intro2']}}</script>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            <i class="fa fa-asterisk text-danger"></i>商家登录账号
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" name="username" value="{{data['username']}}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            商家登录密码
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="password" class="form-control" name="password" value="">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save">保存&关闭</a>
+                                    <a href="#" class="btn btn-default cancle" >取消</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="id" value="{{data['id']}}">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="https://api.map.baidu.com/api?v=2.0&ak=gVNM7VnRHRcZkOLZTeZW6oEf"></script>
+<script>
+    //上传图片
+    new ss.SimpleUpload({
+        button: 'image1', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '344',
+            thumb_h: '240',
+            thumb_type: 'fill'
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview').show();
+                $('#image_preview').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+
+    //提交保存
+    $(".save").click(function (event) {
+        $.post("{{url('admin/shop/ajaxSavePost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.history.go(-1);
+            }
+        });
+        return false;
+    });
+
+    //UEditor
+    var ue1 = UE.getEditor('myEditor1', {
+        topOffset: $('nav:first').outerHeight(true)
+    });
+    var ue2 = UE.getEditor('myEditor2', {
+        topOffset: $('nav:first').outerHeight(true)
+    });
+
+    //取消
+    $('.cancle').click(function(event){
+        window.location.href = "{{url('admin/shop/index')}}";
+        return false;
+    })
+
+
+
+    //地图显示
+    $("#getmap").click(function () {
+//        $('#allmap').css({'width':'525px','height':'375px'});
+//        $('#map').css({'width':'524px','height':'342px'});
+        $("#map").parent().show();
+    });
+    //地图影藏
+    $("#guanbi").click(function () {
+        $("#map").parent().hide();
+    });
+    // 百度地图API功能
+    var map = new BMap.Map("allmap");
+    var point = new BMap.Point(104.074344,30.643644);
+    map.centerAndZoom(point,12);
+    map.enableScrollWheelZoom(true);
+    var geoc = new BMap.Geocoder();
+    var localSearch = new BMap.LocalSearch(map);
+    localSearch.enableAutoViewport(); //允许自动调节窗体大小
+    function searchByStationName() {
+        map.clearOverlays();//清空原来的标注
+        var keyword = document.getElementById("text_").value;
+        localSearch.setSearchCompleteCallback(function (searchResult) {
+            var poi = searchResult.getPoi(0);
+            map.centerAndZoom(poi.point, 15);
+            var marker = new BMap.Marker(new BMap.Point(poi.point.lng, poi.point.lat));  // 创建标注，为要查询的地方对应的经纬度
+            map.addOverlay(marker);
+            var content = document.getElementById("text_").value + "<br/><br/>经度：" + poi.point.lng + "<br/>纬度：" + poi.point.lat;
+            var infoWindow = new BMap.InfoWindow("<p style='font-size:14px;'>" + content + "</p>");
+            marker.addEventListener("click", function () {
+                this.openInfoWindow(infoWindow);
+            });
+            //marker.setAnimation(BMAP_ANIMATION_BOUNCE); //跳动的动画
+        });
+        localSearch.search(keyword);
+    }
+    map.addEventListener("click", function(e){
+        //通过点击百度地图，可以获取到对应的point, 由point的lng、lat属性就可以获取对应的经度纬度
+        var pt = e.point;
+        geoc.getLocation(pt, function(rs){
+            //addressComponents对象可以获取到详细的地址信息
+
+            document.getElementById("result_").value = pt.lng + "," + pt.lat;
+            //   $("#result_").val(pt.lng+,+pt.lat);
+        });
+    });
+
+    //上传图片
+    new ss.SimpleUpload({
+        button: 'image2', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w:'700',
+            thumb_h:'220',
+            thumb_type:'fill'
+        },
+        responseType: 'json',
+        multipart: true,
+        multiple:true, //允许上传多张图
+        onSubmit: function(filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function(filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if(res.error_code != 0){
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            }else{
+                var html = '<li class="row">\
+                <div class="col-xs-4">\
+                  <img src="'+res.thumb[0].url+'" style="max-width: 150px;">\
+                </div>\
+                <div class="col-xs-2">\
+                  <p><button type="button" class="btn btn-sm btn-danger img-remove">删除</button></button></p>\
+                  <p><button type="button" class="btn btn-sm btn-default img-up"><i class="fa fa-sort-asc"></i></button></p>\
+                  <p><button type="button" class="btn btn-sm btn-default img-down"><i class="fa fa-sort-desc"></i></button></p>\
+                </div>\
+                <input type="hidden" name="images[]" value="'+res.thumb[0].url+'">\
+              </li>';
+                $('#imgContent').append(html);
+                $('[name="desc_type"]:checked').trigger("change");
+            }
+        }
+    });
+
+    //删除和移动操作
+    $('#mainForm').on('click', '.img-remove', function(event){
+        $(this).parents('li:first').remove();
+    });
+    $('#mainForm').on('click', '.img-up', function(event){
+        var o = $(this).parents('li:first');
+        if(o.prev().length>0){
+            o.prev().before(o);
+        }
+        return false;
+    });
+    $('#mainForm').on('click', '.img-down', function(event){
+        var o = $(this).parents('li:first');
+        if(o.next().length>0){
+            o.next().after(o);
+        }
+        return false;
+    });
+</script>

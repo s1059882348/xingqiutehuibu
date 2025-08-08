@@ -1,0 +1,141 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                商家列表
+            </div>
+            <div class="box-body">
+                <div class="row" style="margin-bottom: 12px">
+                    <div class="col-md-6">
+                        <form class="form-inline queryForm">
+                            <!-- 关键词搜索 -->
+                            <label>
+                                <div class="input-group">
+                  <span class="input-group-addon">
+                    <i class="fa fa-search"></i>
+                  </span>
+                                    <input type="text" class="form-control input-width-xlarge" name="keyword"
+                                           value="{{params['keyword']}}" placeholder="ID、用户名、真实姓名或昵称">
+                                </div>
+                            </label>
+                        </form>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <a class="btn btn-primary" href="{{url('admin/project/edit')}}">新增</a>
+                        </div>
+                        <div style="font-size: 12px;float: right;margin:7px 10px 0 0;">
+                            将下表中“对外后台地址”和访问密码（可在操作-管理中查询）分发给项目所在的物业、楼宇负责人，为这些人员提供数据查询服务。
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                    <tr role="row">
+                        <th width="300">名称</th>
+                        <th>地区</th>
+                        <th>进场</th>
+                        <th>离场</th>
+                        <th>创建时间</th>
+                        <th colspan="2">二维码</th>
+                        <th colspan="3">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody role="alert" aria-live="polite" aria-relevant="all">
+                    {%for k,v in data%}
+                    <tr class="odd">
+                        <td>
+                            {{v['name']}}
+                        </td>
+                        <td>
+                            {{v['region']}}
+                        </td>
+                        <td>
+                            {{v['into']}}
+                        </td>
+                        <td>
+                            {{v['out']}}
+                        </td>
+                        <td>
+                            {{v['create_time']}}
+                        </td>
+                        <!--<td style="width: 70px;">
+                            <a href="{{url('admin/project/erweima')}}?id={{v['id']}}&type=1" class="into1" data-id="{{v['id']}}">进入</a>
+                        </td>
+                        <td style="width: 70px;">
+                            <a href="{{url('admin/project/erweima')}}?id={{v['id']}}&type=2" class="out" data-id="{{v['id']}}">离开</a>
+                        </td>-->
+                        <td style="width: 70px;">
+                            <a target="_blank" href="{{url('web/visit/qrcode')}}?key={{v['key']}}&type=1" class="into1"
+                               data-id="{{v['id']}}">进入</a>
+                        </td>
+                        <td style="width: 70px;">
+                            <a target="_blank" href="{{url('web/visit/qrcode')}}?key={{v['key']}}&type=2" class="out"
+                               data-id="{{v['id']}}">离开</a>
+                        </td>
+                        <td style="width: 50px;">
+                            <a href="{{url('admin/project/look?id=')}}{{v['id']}}">查看</a>
+                        </td>
+                        <td style="width: 110px;">
+                            <a href="{{url('web/visit/index?key=')}}{{v['key']}}" target="_blank">对外后台地址</a>
+                        </td>
+                        <td style="width: 50px;">
+                            <a href="{{url('admin/project/edit?id=')}}{{v['id']}}">管理</a>
+                        </td>
+                        <td style="width: 50px;">
+                            <a href="#" class="text-danger del" data-id="{{v['id']}}">删除</a>
+                        </td>
+                    </tr>
+                    {%endfor%}
+                    </tbody>
+                </table>
+                <div class="row">
+                    <div class="col-md-6">
+                        每页{{params['pcount']}}条，共{{sum}}条
+                    </div>
+                    <div class="col-md-6">
+                        {{page}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //删除
+    $(".del").click(function (event) {
+        var id = $(this).data('id');
+        bootbox.confirm('确定将该项目放入回收站吗？', function (rst) {
+            if (rst) {
+                $.post("{{url('admin/project/ajaxDel')}}", {id: id}, function (res) {
+                    $.noty.closeAll();
+                    if (res.error_code != 0) {
+                        noty({
+                            text: res.error_msg,
+                            type: 'error'
+                        });
+                    } else {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+        return false;
+    });
+    $(".into").click(function (event) {
+        var id = $(this).data('id');
+        $.post("{{url('admin/project/ajaxInto')}}", {id: id}, function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.href = res.img;
+            }
+        });
+    });
+</script>

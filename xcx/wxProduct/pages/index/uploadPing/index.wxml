@@ -1,0 +1,24 @@
+<van-nav-bar title="上传评价凭证" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <van-cell-group>
+    <van-cell title="评价凭证（评价截图）">
+      <van-button wx:if="{{ !upUrl }}" round plain size="small" color='#FF5801' slot="right-icon" class="upload" bindtap="uploadFun">上传</van-button>
+      <van-button wx:else round plain size="small" color='#FF5801' slot="right-icon" class="upload" bindtap="preImg">预览</van-button>
+    </van-cell>
+  </van-cell-group>
+  <view class="txt">- 评价凭证示例 -</view>
+  <view class="img-box">
+    <van-image
+      class="img"
+      width="100%"
+      height="100%"
+      fit="cover"
+      lazy-load
+      src="{{image}}"
+      bindtap="pingjian"
+    />
+  </view>
+
+  <van-button round class="call-phone" bindtap="submit">提交</van-button>
+</view>

@@ -1,0 +1,167 @@
+page{
+  background: #F5F5F5;
+}
+.header-box .van-nav-bar__title{
+  font-size:32rpx;
+  font-weight:500;
+  max-width: 100%;
+  padding: 0 42rpx;
+  text-align: left;
+}
+.content{
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.header-user{
+  height: 168rpx;
+  background: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+  display: flex;
+}
+.header-user image{
+  width:120rpx;
+  height:120rpx;
+  border-radius: 100%; 
+}
+.login{
+  padding-left: 24rpx;
+  display: flex;
+  align-items: center;
+}
+.login .van-button{
+  background:linear-gradient(90deg,rgba(255,134,0,1) 0%,rgba(255,80,1,1) 100%);
+  border: 0;
+  height: 44rpx;
+  line-height: 44rpx;
+  font-size: 24rpx;
+  min-width: 120rpx;
+}
+.user-box{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  justify-content: space-around;
+  padding-left: 24rpx;
+}
+.user-name {
+  font-size:32rpx;
+  font-weight:400;
+  color:rgba(51,51,51,1);
+  line-height:50rpx;
+}
+.is-vip{
+  text-align: center;
+  width: 86rpx;
+  background:rgba(255,236,227,1);
+  border-radius:4rpx;
+  font-size:22rpx;
+  font-weight:400;
+  color:rgba(255,96,16,1);
+  line-height:30rpx;
+}
+.ad-box{
+  background: #fff;
+  height: 90rpx;
+  text-align: center;
+  font-size:28rpx;
+  font-weight:400;
+}
+.user-group .van-cell{
+  height: 96rpx;
+  align-items: center;
+  padding: 20rpx 24rpx;
+}
+.user-group .van-cell__left-icon-wrap{
+  margin-right: 34rpx;
+  height: 32px;
+}
+.user-group .van-cell__right-icon-wrap{
+  margin-left: 16rpx;
+  height: 32px;
+}
+.user-group .van-icon--image{
+  width: 36rpx;
+  height: 36rpx;
+  
+}
+.user-group .van-cell__title{
+  font-size: 28rpx;
+  font-weight:400;
+  color:rgba(51,51,51,1);
+}
+.user-group .van-cell__value{
+  font-size: 32rpx;
+  font-weight:400;
+  color:#FF3232;
+}
+.noBg .van-popup {
+  background: transparent;
+}
+
+.getPhone{
+  width:565rpx;
+  height:634rpx;
+  background:rgba(255,255,255,1);
+  border-radius:20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome{
+  font-size:32rpx;
+  font-weight:400;
+  color:rgba(74,74,74,1);
+  line-height:48rpx;
+  margin-top: 84rpx;
+  margin-bottom: 64rpx; 
+}
+.getPhone image{
+  width:162rpx;
+  height:170rpx;
+}
+.getPhone .van-button{
+  height:58rpx;
+  line-height: 58rpx;
+  background:rgba(255,88,1,1);
+  border-color:rgba(255,88,1,1);
+  font-size: 28rpx;
+  margin-top: 98rpx; 
+}
+.noBg .van-popup {
+  background: transparent;
+}
+.getPhone{
+  width:565rpx;
+  height:634rpx;
+  background:rgba(255,255,255,1);
+  border-radius:20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome{
+  font-size:32rpx;
+  font-weight:400;
+  color:rgba(74,74,74,1);
+  line-height:48rpx;
+  margin-top: 84rpx;
+  margin-bottom: 64rpx; 
+}
+.getPhone image{
+  width:162rpx;
+  height:170rpx;
+}
+.getPhone .van-button{
+  height:58rpx;
+  line-height: 58rpx;
+  background:rgba(255,88,1,1);
+  border-color:rgba(255,88,1,1);
+  font-size: 28rpx;
+  margin-top: 98rpx; 
+}

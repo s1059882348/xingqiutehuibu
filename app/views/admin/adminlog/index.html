@@ -1,0 +1,131 @@
+{{content()}}
+<style>
+    .btn-red {
+        background: #FFFFFF;
+        border: 1px solid #FF4F53;
+        border-radius: 2px;
+        width: 70px;
+        font-size: 14px;
+        color: #FF4F53;
+        text-align: center;
+        line-height: 36px;
+        height: 36px;
+    }
+</style>
+<div class="row">
+    <div class="content">
+        <div class="box-default box">
+            <div class="box-header bg-gray">
+                {{title}}
+            </div>
+            <div class="box-body">
+                <div class="row" style="margin-bottom: 12px">
+                    <div class="col-md-10">
+                        <form class="form-inline queryForm">
+                            <div class="form-group">
+                                <span>操作时间：</span>
+                                <input type="text" class="form-control datetime" name="options[starttime]" value="{{options['starttime']}}"
+                                       placeholder="" style="width:200px">
+                                <span class="fl" style="margin:8px 11px 0 10px;color: #999;">~</span>
+                                <input type="text" class="form-control datetime" name="options[endtime]" value="{{options['endtime']}}"
+                                       placeholder="" style="width:200px;">
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <select class="form-control" name="options[type]" >
+                                    <option value='1' {%if options['type']==1%}selected{%endif%}>动作url</option>
+                                    <option value='2' {%if options['type']==2%}selected{%endif%}>IP</option>
+                                    <option value='3' {%if options['type']==3%}selected{%endif%}>用户名</option>
+                                </select>
+                            </div>
+                            <div class="input-group" style="width:300px;">
+                                <input type="text" class="form-control input-width-xlarge" name="options[keywords]"
+                                       value="{{options['keywords']}}" placeholder="">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="box-default box">
+                    <div class="box-body tab-pane fade active in" id="list">
+                        <table class="table table-bordered table-striped table-hover content-table">
+                            <thead class="tb_th_style">
+                            <tr class="content-head">
+                                <th width="120">操作人</th>
+                                <th class="tit-l">操作说明</th>
+                                <th class="tit-l">操作URL</th>
+                                <th width="150px">操作时间</th>
+                                <th>操作IP</th>
+                                <th>响应</th>
+                            </tr>
+                            </thead>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            {%for k,v in data%}
+                            <tr class="content-tr">
+                                <td>{{v['name']}}</td>
+                                <td class="tit-l tit-td">{{v['info']}}</td>
+                                <td class="tit-l tit-td"><div style="word-wrap:break-word;max-width: 500px;float: left">{{v['url']}}</div></td>
+                                <td>{{v['time']}}</td>
+                                <td>{{v['ip']}}</td>
+                                <td>{{v['dur']}}</td>
+                            </tr>
+                            {%endfor%}
+                            </tbody>
+                        </table>
+                        <div class="paging-sty">
+                            <div class="row paging" style="padding-right: 0">
+                                <div class="col-md-4" style="margin-top: 11px;padding-left: 0">
+                                    <button type="button" class="btn-red del_log">清除</button>
+                                    <input type="text" onkeyup="value=this.value.replace(/\D+/g,'')" id="del_all" value="30" size="2" class="form-control" style="width:50px;display: inline;height: 36px;margin-right: 5px" >天之前的记录
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        {{page}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    'use strict';
+
+    //删除
+    $('.del_log').on('click', function () {
+        var range = $('#del_all').val();
+
+        bootbox.confirm('确定要删除吗？', function (val) {
+            if(val){
+                $.ajax({
+                    url: "{{url('/admin/adminlog/ajaxDel')}}",
+                    type: 'get',
+                    data: {
+                        range: range
+                    },
+                    success: function (res) {
+                        if(res.error_code === 0){
+                            noty({
+                                type: "success",
+                                text: '删除成功',
+                                timeout: 4000
+                            });
+                            setTimeout(function () {
+                                window.location.reload();
+                            }, 1200)
+                        }else {
+                            noty({
+                                type: "error",
+                                text: res.error_msg,
+                                timeout: 4000
+                            });
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>

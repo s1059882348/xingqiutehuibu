@@ -1,0 +1,24 @@
+<div class="page-div">
+	<?php if ($this->prevpage){?>
+	<a href="<?php echo $this->home;?>" class="pageD">首页</a>
+	<?php }else{?>
+	<!-- <span class="current prev">首页</span> -->
+	<?php }?>
+
+	<ul class="pagination fl">
+		<?php foreach ($this->page as $key=>$val){?>
+		<?php if ($val){?>
+		<li class="pagination-li"><a href="<?php echo $val;?>"><?php echo $key;?></a></li>
+		<?php }else{?>
+		<li class="pagination-li active"><a href="javascript:void(0)"><?php echo $key;?></a></li>
+		<?php }?>
+		<?php }?>
+		<!--<li><a class="right-a"></a></li>-->
+	</ul>
+
+	<?php if ($this->nextpage){?>
+	<a class="pageD" href="<?php echo $this->nextpage;?>" style="margin-left: 20px">末页</a>
+	<?php }else{?>
+	<?php }?>
+
+</div>

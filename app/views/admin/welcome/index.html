@@ -1,0 +1,34 @@
+{{content()}}
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+            <div class="jumbotron">
+                <h2>Hello, {{userInfo['realname']}} 同学!</h2>
+            </div>
+            <table width="100%" class="table table-striped">
+                <thead>
+                <h3><span class="label label-default">系统信息</span></h3>
+                </thead>
+                <tbody>
+                <?php $i = 0; ?>
+                <?php foreach ($systeminfo as $key => $val) { ?>
+                <?php $i++; ?>
+                <?php if ($i % 2 == 1) { ?>
+                <?php echo "<tr>";?>
+                <?php } ?>
+
+                <td width="170" align="right"><?php echo $key; ?>&nbsp;：</td>
+                <td><?php echo $val; ?></td>
+                <?php if ($i % 2 == 0) { ?>
+                <?php echo "</tr>";?>
+                <?php } ?>
+
+
+                <?php } ?>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+<van-nav-bar title="招商加盟" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <image src="/icons/join.png"></image>
+  <view class="text">
+    <text>- 加盟合作请拨打电话 -</text>
+  </view>
+  <van-button round class="call-phone" bindtap="phoneCall">拨打电话</van-button>
+</view>

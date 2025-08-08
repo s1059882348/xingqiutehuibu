@@ -1,0 +1,469 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray ">
+                示例图片
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            评鉴规则图片
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image1">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[pingjian_image]" value="{{data['pingjian_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['pingjian_image']}}" id="image_preview1"
+                                 style="{%if !data['pingjian_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            订单凭证图片-美团
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image2">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[order_pingjian_image]" value="{{data['order_pingjian_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['order_pingjian_image']}}" id="image_preview2"
+                                 style="{%if !data['order_pingjian_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            订单凭证图片-饿了么
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image22">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[order_pingjian_image_elm]" value="{{data['order_pingjian_image_elm']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['order_pingjian_image_elm']}}" id="image_preview22"
+                                 style="{%if !data['order_pingjian_image_elm']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            评价凭证图片-美团
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image3">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[comment_pingjian_image]" value="{{data['comment_pingjian_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['comment_pingjian_image']}}" id="image_preview3"
+                                 style="{%if !data['comment_pingjian_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            评价凭证图片-饿了么
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image33">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[comment_pingjian_image_elm]" value="{{data['comment_pingjian_image_elm']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['comment_pingjian_image_elm']}}" id="image_preview33"
+                                 style="{%if !data['comment_pingjian_image_elm']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            特惠部图片
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image4">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[tehuibu_image]" value="{{data['tehuibu_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['tehuibu_image']}}" id="image_preview4"
+                                 style="{%if !data['tehuibu_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            会员权益图片
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image5">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[member_ship_image]" value="{{data['member_ship_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['member_ship_image']}}" id="image_preview5"
+                                 style="{%if !data['member_ship_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            用户名图片
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image6">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[nickname_image]" value="{{data['nickname_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['nickname_image']}}" id="image_preview6"
+                                 style="{%if !data['nickname_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸640*</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">
+                            广告图
+                        </label>
+
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" id="image7">上传图片</button>
+                                </span>
+                                <input type="text" class="form-control" name="setting[advert_image]" value="{{data['advert_image']}}" readonly
+                                       placeholder="">
+                            </div>
+                            <img src="{{data['advert_image']}}" id="image_preview7"
+                                 style="{%if !data['advert_image']%}display:none;{%endif%}max-height: 300px;">
+
+                            <div class="help-block"><span>建议尺寸710*80</span></div>
+                        </div>
+                    </div>
+
+
+                    <input type="hidden" name="key" value="{{key}}">
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save" data-reload="true">保存</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        var reload = $(this).data('reload');
+        $.post("{{url('admin/setting/ajaxSettingPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+        return false;
+    });
+
+    //上传图片
+    new ss.SimpleUpload({
+        button: 'image1', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview1').show();
+                $('#image_preview1').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image2', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview2').show();
+                $('#image_preview2').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image22', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview22').show();
+                $('#image_preview22').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image3', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview3').show();
+                $('#image_preview3').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image33', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill'
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview33').show();
+                $('#image_preview33').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image4', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview4').show();
+                $('#image_preview4').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image5', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview5').show();
+                $('#image_preview5').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image6', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '640',
+            thumb_h: '',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview6').show();
+                $('#image_preview6').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+    new ss.SimpleUpload({
+        button: 'image7', // file upload button
+        url: '{{url("admin/common/ajaxUpload")}}', // server side handler
+        name: 'img', // upload parameter name
+        data: {
+            thumb_w: '710',
+            thumb_h: '80',
+            thumb_type: 'fill',
+        },
+        responseType: 'json',
+        multipart: true,
+        onSubmit: function (filename, extension, uploadBtn) {
+            $(uploadBtn).parents('.input-group:first').find(":text").val("上传中……");
+        },
+        onComplete: function (filename, res, uploadBtn) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                $(uploadBtn).parents('.input-group:first').find(":text").val(res.thumb[0].url);
+                $('#image_preview7').show();
+                $('#image_preview7').attr('src', res.thumb[0].url);
+            }
+        }
+    });
+</script>

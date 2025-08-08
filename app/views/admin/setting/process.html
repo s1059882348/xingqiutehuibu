@@ -1,0 +1,67 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray ">
+                优惠流程页面
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            优惠流程内容
+                        </label>
+                        <div class="col-md-10">
+                            <script type="text/plain" id="myEditor1" name="setting[content]">{{data['content']}}</script>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            特殊说明内容
+                        </label>
+                        <div class="col-md-10">
+                            <script type="text/plain" id="myEditor2" name="setting[special_content]">{{data['special_content']}}</script>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="key" value="{{key}}">
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save" data-reload="true">保存</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        var reload = $(this).data('reload');
+        $.post("{{url('admin/setting/ajaxSettingPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+        return false;
+    });
+
+    //UEditor
+    var ue1 = UE.getEditor('myEditor1', {
+        topOffset: $('nav:first').outerHeight(true)
+    });
+    var ue2 = UE.getEditor('myEditor2', {
+        topOffset: $('nav:first').outerHeight(true)
+    });
+</script>

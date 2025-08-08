@@ -1,0 +1,22 @@
+<van-nav-bar title="在线客服" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+
+<view class="content" style="padding-top: {{statusHeight + 54}}px">
+  <button open-type="contact" bindcontact="handleContact">
+    <view class="left">
+      <image src="/icons/wxservice.png"></image>
+      <text>微信客服</text>
+    </view>
+    <van-icon name="arrow" color="#ccc"/>
+  </button>
+  <button bindtap="phoneCall" data-item="{{ item }}"  wx:for="{{ phoneCallList }}" wx:key="index">
+    <view class="left">
+      <image src="/icons/phservice.png"></image>
+      <text>电话客服</text>
+    </view>
+    <view class="right">
+      <view class="number" wx:if="{{ phoneCallList.length != 1 }}">{{ "0"+(index + 1) }}</view>
+      <van-icon name="arrow" color="#ccc"/>
+    </view>
+    
+  </button>
+</view>

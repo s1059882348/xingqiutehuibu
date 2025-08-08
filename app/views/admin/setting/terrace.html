@@ -1,0 +1,116 @@
+{{content()}}
+<div class="row">
+    <div class="content">
+        <div class="box box-default">
+            <div class="box-header bg-gray ">
+                平台配置
+            </div>
+            <div class="box-body">
+                <form class="form-horizontal row-border" id="mainForm">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            平台扣点规则
+                        </label>
+
+                        <div class="col-md-10">
+                            <div>
+                                <!--<input type="radio" name="setting[point_type]" value="1" {%if data['point_type']==1 or data['point_type']==''%}checked{%endif%}>-->
+                                每单
+                                <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[point_money]" value="{{data['point_money']}}" placeholder="请输入金额">元
+                            </div>
+                            <!--<div style="margin-top:20px;">-->
+                                <!--<input type="radio" name="setting[point_type]" value="2" {%if data['point_type']=='2' %}checked{%endif%}>-->
+                                <!--每单优惠金额的-->
+                                <!--<input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[point_percent]" value="{{data['point_percent']}}" placeholder="请输入百分比">%-->
+                            <!--</div>-->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            客服电话
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" name="setting[kefu_phone]" value="{{data['kefu_phone']}}" placeholder="多个客服电话用英文;隔开">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            招商加盟电话
+                        </label>
+
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" name="setting[business_phone]" value="{{data['business_phone']}}" placeholder="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            平台抽成比例
+                        </label>
+
+                        <div class="col-md-10">
+                            <div>
+                                <input type="text" class="form-control" style="width:30%;display: inline-block;" name="setting[platform_extraction]" value="{{data['platform_extraction']}}" placeholder="请输入数字">%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            订单取消时效
+                        </label>
+
+                        <div class="col-md-10">
+                            <div>
+                                已抢单自动取消
+                                <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[yiqiangdan_cancel_time]" value="{{data['yiqiangdan_cancel_time']}}" placeholder="请输入数字">分钟
+                            </div>
+                            <div style="margin-top:20px;">
+                                待评价自动取消
+                                <input type="text" class="form-control" style="width:60%;display: inline-block;" name="setting[wait_comment_cancel_time]" value="{{data['wait_comment_cancel_time']}}" placeholder="请输入数字">小时
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">
+                            是否启用会员优惠机制：
+                        </label>
+                        <div class="col-md-10">
+                            <input type="radio" {%if data['open_vip_process'] == 1%}checked{%endif%} name="setting[open_vip_process]" value="1">是
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" {%if data['open_vip_process'] == 0 or !data%}checked{%endif%} name="setting[open_vip_process]" value="0">否
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="key" value="{{key}}">
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <a href="#" class="btn btn-primary save" data-reload="true">保存</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //提交保存
+    $(".save").click(function (event) {
+        var reload = $(this).data('reload');
+        $.post("{{url('admin/setting/ajaxSettingPost')}}", $("#mainForm").serialize(), function (res) {
+            $.noty.closeAll();
+            if (res.error_code != 0) {
+                noty({
+                    text: res.error_msg,
+                    type: 'error'
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+        return false;
+    });
+</script>

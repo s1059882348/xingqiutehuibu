@@ -1,0 +1,76 @@
+<!--pages/index/index.wxml-->
+<van-nav-bar title="{{header.title}}" z-index="{{100}}" class="header-box" fixed border="{{false}}"/>
+<view class="header-bg"></view>
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+
+  <scroll-view class="content-box" bindscrolltolower="reflashData" scroll-y>
+    <pullDownRefresh class="refresh" refreshing="{{refreshing}}" distMax="220" color="rgba(255,96,16,1)" refreshed="{{refreshed}}" bind:refresh="reflashDataFun">
+    <view class="wapper">
+      <view class="search-box">
+        <view class="area-box">
+          <van-icon class="area-icon" name="location-o" color="#ccc" size="14"/>
+          <text class="area-name">{{ cityName }}</text>
+        </view>
+        <van-search class="search-input" disabled bindtap="goSeartch" value="{{ searchValue }}" background="transparent" shape="round" placeholder="搜索商家名称" />
+      </view>
+      <view class="swiper-box">
+        <swiper class="swiper" indicator-dots
+          autoplay interval="{{5000}}" indicator-color="#fff" indicator-active-color="#ff8000">
+          <block wx:for="{{swiperList}}" wx:key="*this">
+            <swiper-item classswiper>
+              <view class="swiper-item">
+                <van-image
+                  class="img"
+                  width="100%"
+                  height="100%"
+                  fit="cover"
+                  lazy-load
+                  src="{{item.image}}"
+                />
+              </view>
+            </swiper-item>
+          </block>
+        </swiper>
+      </view>
+      <view class="tool-box">
+        <view class="tool-item" bindtap="goTypePage" data-item="{{ item }}" wx:for="{{ toolList }}" wx:key="*this">
+          <image src="{{ item.logo }}"></image>
+          <text >{{ item.name }}</text>
+        </view>
+      </view>
+      <view class="list-box">
+        <view class="list-item" bindtap="goDetail" data-item="{{ item }}"  wx:for="{{ proList }}" wx:key="*this">
+          <view class="top-box">
+            <van-image
+              class="img"
+              width="343rpx"
+              height="240rpx"
+              fit="cover"
+              lazy-load
+              src="{{item.thumb}}"
+            />
+            <image class="icon-box" src="{{ item.type == 1 ? '/icons/meituan.png' : '/icons/elm.png' }}"></image>
+            <view class="number-box">剩余{{ item.stock }}份</view>
+          </view>
+          <view class="bottom-box">
+            <view class="title van-multi-ellipsis--l2">{{ item.name }}</view>
+            <view class="miter">距离:{{ item.juli }}</view>
+            <view class="price-box">
+              <view class="tag">VIP会员</view>
+              <view class="text">最高优惠</view>
+              <view class="price">￥{{item.vip_youhui - 0}}</view>
+            </view>
+            <view class="time">
+              活动结束时间
+            </view>
+            <view class="theTime">{{ item.end_time }}</view>
+          </view>
+        </view>
+        <view class="noMore" wx:if="{{ noMore }}">
+          <text>已经到底啦</text>
+        </view>
+      </view>
+    </view>
+    </pullDownRefresh>
+  </scroll-view>
+</view>

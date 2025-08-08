@@ -1,0 +1,16 @@
+<!--components/navtopbar/index.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="status-bar" style="height:{{statusBarHeight}}px"></view>
+    <view class="title-bar" style="height:{{titleBarHeight}}px">
+      <view bindtap='_navback' class="back-style"  wx:if='{{navbardata.showCapsule}}' style="height:{{titleBarHeight}}px;">
+        <image src='/icon/back1.png' mode='aspectFill' class='back-pre'></image>
+      </view>
+      <view class='header-title' style='line-height:{{titleBarHeight}}px'>{{navbardata.title}}</view>
+    </view>
+  </view>
+  <view class="emptyBox">
+    <view class="status-bar" style="height:{{statusBarHeight}}px"></view>
+    <view class="title-bar" style="height:{{titleBarHeight}}px"></view>
+  </view>
+</view>

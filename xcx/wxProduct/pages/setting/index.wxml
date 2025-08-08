@@ -1,0 +1,13 @@
+<van-nav-bar title="设置" z-index="{{100}}" bind:click-left="onClickLeft" left-arrow class="header-box" fixed border="{{false}}" />
+<view class="content" style="padding-top: {{statusHeight + 44}}px">
+  <van-cell-group class="setting-group">
+    <van-cell title="头像" >
+      <image src="{{ user.avatar }}" slot="right-icon" class="user-img"></image>
+    </van-cell>
+    <van-cell title="用户名" value="{{ user.nickname }}" />
+  </van-cell-group>
+  <van-cell-group class="setting-group">
+    <van-cell title="美团用户名" is-link="{{ user.meituan_name ? false:true }}" value="{{user.meituan_name}}" bindtap="goSet" data-url="/pages/setUserName/index?type=1" data-type="1"/>
+    <van-cell title="饿了么用户名" is-link="{{ user.elem_name ? false:true }}" value="{{user.elem_name}}" bindtap="goSet" data-url="/pages/setUserName/index?type=2" data-type="2" />
+  </van-cell-group>
+</view>
